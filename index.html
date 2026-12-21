@@ -1,0 +1,4144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'">
+<title>AcroProject · Visor web</title>
+<style>
+*{box-sizing:border-box}
+:root{font:14px 'Segoe UI',Arial,sans-serif;color:#173552;background:#f1f6fb;--line:#d6e3ef;--label:clamp(245px,27vw,450px)}
+body{margin:0}button,input,select{font:inherit;color:inherit;padding:8px 13px;border:1px solid #b8cee2;border-radius:5px;background:white}
+button,select{cursor:pointer}button:hover{background:#e1f0ff}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #0078d4}
+header,nav,.tools,.legend,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{background:#dfedfb;border-bottom:1px solid #b8d1ec;padding:12px 2.4vw}
+header strong{font-size:19px;letter-spacing:-.6px;color:#104a84}
+header span{border-left:1px solid #a8c6e2;padding-left:14px}
+#openBtn{margin-left:auto;color:white;background:#1066ae;border-color:#1066ae;font-weight:600}
+#openBtn:hover{background:#074a88}
+main{padding:20px 2.4vw 8px}
+h1{font-size:24px;letter-spacing:-.45px;font-weight:600;margin:0;overflow-wrap:anywhere}
+#dates{margin:5px 0 15px;color:#476581;font-variant-numeric:tabular-nums}
+.tools{background:white;padding:10px 12px;border:1px solid var(--line);border-radius:7px 7px 0 0}
+nav{gap:3px}nav button{border:0;font-weight:600}nav button[aria-pressed=true]{background:#dcefff;color:#0a579c}
+#search{margin-left:auto;width:230px}
+#sheet{overflow:auto;max-height:calc(100vh - 310px);min-height:240px;background:white;border:1px solid var(--line);border-top:0}
+table{border-spacing:0;table-layout:fixed;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:0 10px;height:33px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+th{background:#e5f0fb;height:38px;position:sticky;top:0;z-index:2;font-weight:600}
+tr{background:white}tbody tr:hover{background:#eff7ff}.summary{background:#f2f7fc;font-weight:600}
+th:first-child,td:first-child{position:sticky;left:0;z-index:1;border-right:2px solid #b9cfe1}
+td:first-child{background:inherit}th:first-child{z-index:3}
+.name{display:block;width:100%;border:none;text-align:left;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;background:none;padding:5px 0}
+.num{display:inline-block;min-width:32px;color:#64809d;font-weight:400}
+.track{position:relative;padding:0;overflow:hidden;background:repeating-linear-gradient(to right,transparent 0 calc(var(--step) - 1px),#e1eaf4 calc(var(--step) - 1px) var(--step))}
+th.track{background:#e5f0fb}.tick{position:absolute;top:10px;font-size:12px;font-weight:500;border-left:1px solid #bfd2e6;padding-left:5px}
+.bar{position:absolute;top:10px;height:12px;border-radius:2px;background:#97cbf6;box-shadow:inset 0 0 0 1px #75b5e5}
+.bar b{display:block;background:#1768a9;height:6px;margin-top:3px}
+.summary .bar{height:8px;background:#234764;box-shadow:none;clip-path:polygon(0 0,100% 0,100% 100%,calc(100% - 5px) 3px,5px 3px,0 100%)}
+.mile{height:10px;width:10px!important;transform:rotate(45deg);background:#173653;box-shadow:none}
+.bar i{position:absolute;top:0;height:100%;background:white}.bar i:after{position:absolute;content:'';top:5px;width:100%;border-top:2px dotted #3178b3}
+.legend,footer{font-size:12px;color:#496885;padding:10px 0}.legend span:before{content:'';display:inline-block;width:16px;height:8px;background:#97cbf6;margin-right:5px}.legend span:nth-child(2):before{background:#1768a9}.legend span:last-child:before{height:9px;width:9px;transform:rotate(45deg);background:#173653}
+footer{border-top:1px solid var(--line);justify-content:space-between}
+dialog{width:min(480px,94vw);padding:22px;border-radius:8px;border:1px solid #bbd5ed;color:inherit;overflow-wrap:anywhere}
+dialog::backdrop{background:#17365344}dialog h2{font-size:18px}dialog p{white-space:pre-wrap}dialog button{float:right}
+[hidden]{display:none!important}#error{color:#9a2020}#empty{padding:24px}
+@media(max-width:800px){:root{--label:205px}header span{display:none}main{padding:12px 6px}.tools{gap:6px}#search{margin:0;width:100%}button,input,select{font-size:12px;padding:7px}#sheet{max-height:60vh}h1{font-size:20px}}
+@media print{@page{size:A3 landscape;margin:10mm}header,.tools,footer,dialog{display:none}body,main,#sheet{background:white;overflow:visible;max-height:none;padding:0}*{print-color-adjust:exact}th,td,th:first-child,td:first-child{position:static}th.track,td.track{position:relative}tr{break-inside:avoid}thead{display:table-header-group}table{min-width:0!important}}
+</style>
+</head>
+<body>
+<header>
+<svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#1568b2"/><path stroke="white" stroke-width="4" d="M5 8H18M11 16H27M16 24H28"/><path fill="none" stroke="#9ad5ff" stroke-width="2" d="M7 11V16H10"/></svg>
+<strong>AcroProject</strong><span>Visor web · Solo lectura</span>
+<input type="file" accept=".mpp,.xml,.json" id="file" hidden>
+<button id="openBtn">Abrir proyecto</button><button id="print">Imprimir</button>
+</header>
+<main>
+<h1 id="title"></h1><div id="dates"></div>
+<p id="error" role="alert" hidden></p>
+<div class="tools">
+<nav aria-label="Vista"><button data-view="0">Diagrama de Gantt</button><button data-view="1">Obra</button><button data-view="2">Recursos</button></nav>
+<input type="search" id="search" placeholder="Buscar en el proyecto" aria-label="Buscar">
+<select id="status" aria-label="Estado"><option>Todas las tareas</option><option>En curso</option><option>Sin comenzar</option><option>Completadas</option><option>Críticas</option></select>
+<select id="zoom" aria-label="Escala del diagrama"><option value="0">Proyecto completo</option><option value="18">Semanas</option><option value="50">Días</option></select>
+</div>
+<div id="sheet" tabindex="0"><table><thead></thead><tbody></tbody></table><div id="empty" hidden>No hay filas para mostrar.</div></div>
+<div class="legend"><span>Duración</span><span>Avance</span><span>Hito</span></div>
+<footer><span id="count"></span><span>Arrastra un MPP, XML o JSON para verlo. El archivo se procesa en este equipo.</span></footer>
+</main>
+<dialog><button id="close">Cerrar</button><h2></h2><p></p></dialog>
+<script>
+'use strict';
+const Motor = (() => {
+  const iso = (d) => new Date(d * 86400000).toISOString().slice(0, 10);
+  const dia = (s) => Math.floor(Date.parse(s) / 86400000);
+
+  const DAY = 1440,
+    dayOf = (m) => Math.floor(m / DAY),
+    weekday = (d) => (((d + 4) % 7) + 7) % 7;
+  const rounded = (x) => Math.round(x * 1e6) / 1e6;
+  const clock = (n) => String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
+  const stamp = (m) => iso(dayOf(m)) + 'T' + clock(m - dayOf(m) * DAY) + ':00';
+  function minute(s) {
+    const m = /^(\d{1,2}):([0-5]\d)$/.exec(s);
+    if (!m || +m[1] * 60 + +m[2] > DAY) throw Error('Hora no válida. Usa HH:MM.');
+    return +m[1] * 60 + +m[2];
+  }
+  function ranges(text) {
+    const arr = Array.isArray(text)
+      ? text
+      : String(text)
+          .trim()
+          .split(/\s*[,;]\s*|\s+(?=\d{1,2}:)/);
+    let prev = -1;
+    if (!arr.length || arr.length > 5) throw Error('Indica entre uno y cinco turnos por día.');
+    return arr.map((v) => {
+      const pair = Array.isArray(v)
+        ? v
+        : v
+            .trim()
+            .split(/\s*[-–]\s*/)
+            .map(minute);
+      const [a, b] = pair;
+      if (
+        pair.length !== 2 ||
+        !Number.isInteger(a) ||
+        !Number.isInteger(b) ||
+        a < 0 ||
+        a < prev ||
+        a >= b ||
+        b > DAY
+      )
+        throw Error('Revisa los turnos. Deben estar en orden, sin solaparse.');
+      prev = b;
+      return [a, b];
+    });
+  }
+  const rangeText = (rs) => rs.map(([a, b]) => clock(a) + '-' + clock(b)).join(', ');
+  const validDate = (s) => /^\d{4}-\d\d-\d\d$/.test(s) && Number.isFinite(dia(s)) && iso(dia(s)) === s;
+  function expand(list = []) {
+    const dates = new Map();
+    for (const ex of list) {
+      if (!validDate(ex.desde) || !validDate(ex.hasta) || ex.desde > ex.hasta)
+        throw Error('Revisa el comienzo y fin de cada excepción.');
+      const turns = ex.turnos?.length ? ranges(ex.turnos) : [];
+      if (ex.anual && (!Number.isInteger(ex.veces) || ex.veces < 1 || ex.veces > 100))
+        throw Error('Usa de 1 a 100 años.');
+      for (let i = 0; i < (ex.anual ? ex.veces : 1); i++) {
+        const shift = (s) => String(+s.slice(0, 4) + i) + s.slice(4);
+        const from = shift(ex.desde),
+          to = shift(ex.hasta);
+        if (!validDate(from) || !validDate(to)) continue;
+        const end = dia(to);
+        if (end - dia(from) > 36525) throw Error('El período supera 100 años.');
+        for (let d = dia(from); d <= end; d++) {
+          const f = iso(d);
+          if (dates.has(f) && JSON.stringify(dates.get(f).turnos) !== JSON.stringify(turns))
+            throw Error('Horarios incompatibles el ' + f);
+          dates.set(f, { nombre: ex.nombre || 'Excepción', turnos: turns });
+        }
+      }
+    }
+    return dates;
+  }
+  function aplicar(c, list) {
+    const dates = expand(list);
+    c.excepciones = list;
+    c.festivos = [];
+    c.especiales = {};
+    for (const [f, v] of dates)
+      if (v.turnos.length) c.especiales[f] = v.turnos;
+      else c.festivos.push(f);
+    c.festivos.sort();
+    return c;
+  }
+  function semana(c, i) {
+    return c.dias.includes(i) ? ranges(c.turnos?.[i] || c.intervalos || ['08:00-12:00', '13:00-17:00']) : [];
+  }
+  function jornada(c, d) {
+    const f = iso(d);
+    return c.especiales?.[f] || (c.festivos.includes(f) ? [] : semana(c, weekday(d)));
+  }
+  function dur(s, h = 8) {
+    const m = String(s)
+      .trim()
+      .toLowerCase()
+      .match(/^(\d+(?:[.,]\d+)?)\s*(e?)(min(?:utos?)?|h(?:oras?)?|d|w|mo|días?|semanas?|mes(?:es)?)?$/);
+    if (!m) throw Error('Duración no válida. Usa 90min, 4h, 1,5d, 2w, 1mo o 4ed.');
+    const unit = m[3] || 'd',
+      e = !!m[2];
+    const factor = unit.startsWith('min')
+      ? 1 / (60 * h)
+      : unit[0] === 'h'
+        ? 1 / h
+        : /^[ws]/.test(unit)
+          ? e
+            ? 7
+            : 5
+          : unit[0] === 'm'
+            ? e
+              ? 30
+              : 20
+            : 1;
+    return [+m[1].replace(',', '.') * factor, e];
+  }
+  function functionsFor(c) {
+    if (!c.dias.length || !c.dias.every((x) => Number.isInteger(x) && x >= 0 && x <= 6))
+      throw Error('Selecciona días laborables.');
+    const week = Array.from({ length: 7 }, (_, i) => semana(c, i)),
+      exceptions = new Map();
+    for (const f of c.festivos) {
+      if (!validDate(f)) throw Error('Festivo no válido. Usa AAAA-MM-DD.');
+      exceptions.set(dia(f), []);
+    }
+    for (const [f, shifts] of Object.entries(c.especiales || {})) exceptions.set(dia(f), ranges(shifts));
+    return (d) => exceptions.get(d) || week[weekday(d)];
+  }
+  function intersect(a, b) {
+    const out = [];
+    for (const [s, f] of a)
+      for (const [u, v] of b) if (s < v && u < f) out.push([Math.max(s, u), Math.min(f, v)]);
+    return out;
+  }
+  function timeline(slots) {
+    // Se avanza o retrocede por turnos completos. El fin de un turno pertenece al tramo anterior.
+    function next(x, sign = 1) {
+      if (!Number.isFinite(x)) throw Error('Fecha no válida.');
+      let day = dayOf(x - (sign < 0 ? 1 : 0));
+      for (let n = 0; n <= 36600; n++, day += sign) {
+        const list = slots(day);
+        for (let j = 0; j < list.length; j++) {
+          const [s, f] = list[sign > 0 ? j : list.length - 1 - j];
+          const a = day * DAY + s,
+            b = day * DAY + f;
+          if (sign > 0 ? x < b : x > a) return sign > 0 ? [Math.max(x, a), b] : [Math.min(x, b), a];
+        }
+      }
+      throw Error('Sin jornada común. Revisa los calendarios, turnos y excepciones.');
+    }
+    function move(x, n) {
+      if (!Number.isFinite(n) || Math.abs(n) > 144000000) throw Error('Duración fuera de rango');
+      const sign = Math.sign(n);
+      let left = Math.abs(Math.round(n));
+      while (left) {
+        const [cursor, limit] = next(x, sign),
+          len = Math.abs(limit - cursor);
+        if (left <= len) return cursor + left * sign;
+        left -= len;
+        x = limit;
+      }
+      return x;
+    }
+    function span(a, b) {
+      if (a > b) return -span(b, a);
+      if (b - a > 200000 * DAY) throw Error('Intervalo demasiado largo');
+      let n = 0;
+      for (let d = dayOf(a); d <= dayOf(b); d++)
+        for (const [x, y] of slots(d)) n += Math.max(0, Math.min(b, d * DAY + y) - Math.max(a, d * DAY + x));
+      return n;
+    }
+    return { slots, move, span, start: (x) => next(x)[0], end: (x) => next(x, -1)[0] };
+  }
+  function pauseRange(x) {
+    const point = (s, end) => {
+      const [date, h, ...extra] = String(s).trim().split(/[ T]+/);
+      if (!validDate(date) || extra.length) throw Error('Usa AAAA-MM-DD o AAAA-MM-DD HH:MM.');
+      return dia(date) * DAY + (h ? minute(h) : end ? DAY : 0);
+    };
+    const a = point(x.desde, false),
+      b = point(x.hasta, true);
+    if (!(a < b) || b - a > 36600 * DAY) throw Error('Revisa los límites de la pausa.');
+    return [a, b];
+  }
+  function mergeCuts(list) {
+    const out = [];
+    for (const [a, b] of list.sort((x, y) => x[0] - y[0])) {
+      const last = out.at(-1);
+      if (last && a <= last[1]) last[1] = Math.max(last[1], b);
+      else out.push([a, b]);
+    }
+    return out;
+  }
+  function exclude(slots, d, cuts) {
+    const base = d * DAY;
+    for (const [a, b] of cuts) {
+      if (a >= base + DAY) break;
+      if (b <= base) continue;
+      slots = slots.flatMap(([x, y]) =>
+        [
+          [x, Math.min(y, a - base)],
+          [Math.max(x, b - base), y],
+        ].filter(([s, f]) => s < f),
+      );
+    }
+    return slots;
+  }
+  function eachShift(t, cal, visit) {
+    if (t.fm <= t.sm) return;
+    for (let d = t.s; d <= t.f; d++) {
+      const slots = cal.slots(d);
+      for (const [x, y] of t.interrupcion ? exclude(slots, d, [t.interrupcion]) : slots) {
+        const a = Math.max(t.sm, d * DAY + x),
+          b = Math.min(t.fm, d * DAY + y);
+        if (b > a) visit(a, b);
+      }
+    }
+  }
+  function leveler(p, get, names, rec, baseline) {
+    const booked = new Map(),
+      fixed = (t) => t.manual || t.avance > 0 || [2, 3].includes(+t.restriccion) || +t.prioridad === 1000;
+    const priority = (t) => (p.ordenNivel === 'id' ? 0 : (t.prioridad ?? 500));
+    function order(reverse) {
+      const edges = (t) => (reverse ? t.deps : t.sucesoras);
+      const count = p.tareas.map((t) => (reverse ? t.sucesoras : t.deps).length);
+      const ready = p.tareas.filter((t) => !count[t.id - 1]),
+        result = [];
+      while (ready.length) {
+        ready.sort((a, b) => priority(a) - priority(b) || b.id - a.id);
+        const t = ready.pop();
+        result.push(t);
+        for (const l of edges(t)) if (!--count[l.id - 1]) ready.push(p.tareas[l.id - 1]);
+      }
+      return result;
+    }
+    function reserve(t, initial = false) {
+      if (!t.minutos || t.resumen || fixed(t) !== initial) return;
+      for (const name of new Set(names(t))) {
+        if (!booked.has(name)) booked.set(name, new Map());
+        const events = booked.get(name);
+        eachShift(t, get(t), (a, b) => {
+          events.set(a, (events.get(a) || 0) + Number(t.unidades));
+          events.set(b, (events.get(b) || 0) - Number(t.unidades));
+        });
+      }
+    }
+    for (const t of p.tareas) reserve(t, true);
+    function fit(t, point, back) {
+      if (!t.minutos || t.resumen || fixed(t)) return point;
+      const unavailable = [];
+      for (const name of new Set(names(t))) {
+        const max = rec.get(name)?.max ?? 100;
+        let total = 0,
+          prev;
+        for (const [time, delta] of [...(booked.get(name) || [])].sort((a, b) => a[0] - b[0])) {
+          if (total > 0 && total + Number(t.unidades) > max) unavailable.push([prev, time]);
+          total += delta;
+          prev = time;
+        }
+      }
+      if (!unavailable.length) return point;
+      const cuts = mergeCuts(unavailable),
+        cal = get(t),
+        n = t.minutos;
+      let start = back ? cal.move(point, -n) : cal.start(point),
+        end = cal.move(start, n);
+      if (p.dividirNivel) {
+        t.cortes = cuts;
+        const free = get(t);
+        start = back ? free.move(point, -n) : free.start(point);
+        end = free.move(start, n);
+        t.cortes = cuts.filter(([a, b]) => a < end && b > start);
+      } else {
+        for (const [a, b] of back ? cuts.reverse() : cuts) {
+          if (a >= end || b <= start || !cal.span(Math.max(a, start), Math.min(b, end))) continue;
+          start = back ? cal.move(a, -n) : cal.start(b);
+          end = cal.move(start, n);
+        }
+      }
+      if (p.soloHolgura && (back ? start < baseline[t.id].early : end > baseline[t.id].late)) {
+        t.cortes = [];
+        t.conflicto = 'La holgura disponible no permite nivelar el recurso.';
+        return point;
+      }
+      return back ? end : start;
+    }
+    return { order, reserve, fit };
+  }
+  function planTime(p) {
+    const c = p.calendario,
+      unit = Math.round(c.horas * 60),
+      base = dia(p.inicio);
+    if (!Number.isFinite(base) || unit < 1 || unit > DAY || !Number.isFinite(unit))
+      throw Error('Revisa calendario y comienzo del proyecto.');
+    const all = [c, ...(p.otrosCalendarios || [])];
+    const byName = new Map(all.map((k) => [k.nombre || 'Estándar', functionsFor(k)]));
+    const primary = byName.get(c.nombre || 'Estándar');
+    const standard = timeline(primary),
+      cache = new Map(),
+      res = new Map(p.recursos.map((r) => [r.nombre, r]));
+    const whole = timeline(() => [[0, DAY]]);
+    const names = (t) =>
+      t.recursos
+        .split(/[,;]/)
+        .map((v) => v.trim())
+        .filter(Boolean);
+    function forTask(t) {
+      const calendars = [byName.get(t.calendario) || primary];
+      for (const name of names(t)) {
+        const resource = res.get(name);
+        if (t.ignorarCalendario) continue;
+        const fn = byName.get(resource?.calendario) || primary;
+        if (fn && !calendars.includes(fn)) calendars.push(fn);
+      }
+      const cuts = mergeCuts([...(t.pausas || []).map(pauseRange), ...(t.cortes || [])]);
+      if (!cuts.length && t.e) return whole;
+      if (!cuts.length && calendars.length === 1 && calendars[0] === primary) return standard;
+      return timeline((d) =>
+        exclude(
+          t.e ? [[0, DAY]] : calendars.slice(1).reduce((arr, fn) => intersect(arr, fn(d)), calendars[0](d)),
+          d,
+          cuts,
+        ),
+      );
+    }
+    function get(t) {
+      if (cache.get(t)?.key !== t.cortes || !cache.has(t)) cache.set(t, { key: t.cortes, value: forTask(t) });
+      return cache.get(t).value;
+    }
+    return { standard, unit, get, base, names };
+  }
+  function links(s, hours = 8) {
+    return String(s || '')
+      .split(/[;,]/)
+      .filter((x) => x.trim())
+      .map((x) => {
+        let m = x
+          .replace(/\s/g, '')
+          .toUpperCase()
+          .match(/^(\d+)(FC|CC|FF|CF)?([+-]\d+(?:\.\d+)?)?(%|D|DÍAS?|H|MIN)?$/);
+        if (!m) throw Error('Predecesora no válida. Ejemplo 2FC+1d');
+        return {
+          id: +m[1],
+          tipo: m[2] || 'FC',
+          lag: (+m[3] || 0) / (m[4] === 'H' ? hours : m[4] === 'MIN' ? 60 * hours : 1),
+          pct: m[4] === '%',
+        };
+      });
+  }
+  function tarea(nombre = '', duracion = '1d', pred = '', nivel = 0) {
+    return {
+      uid: crypto.randomUUID(),
+      nombre,
+      texto1: '',
+      texto2: '',
+      texto3: '',
+      costoFijo: 0,
+      duracion,
+      pred,
+      nivel,
+      recursos: '',
+      avance: 0,
+      manual: false,
+      inicio: '',
+      limite: '',
+      restriccion: 0,
+      fecha: '',
+      tipo: 0,
+      activa: true,
+      notas: '',
+      esfuerzo: false,
+      unidades: 100,
+    };
+  }
+  function recurso(nombre = '', tarifa = 0) {
+    return {
+      nombre,
+      tarifa,
+      grupo: '',
+      tipo: 'Trabajo',
+      max: 100,
+      extra: 0,
+      uso: 0,
+      email: '',
+      calendario: 'Estándar',
+    };
+  }
+  function nuevo(demo = false) {
+    let p = {
+      version: 1,
+      nombre: demo ? 'Construcción de vivienda' : 'Proyecto1',
+      inicio: iso(Math.floor(Date.now() / 86400000)),
+      moneda: 'EUR',
+      calendario: {
+        dias: [1, 2, 3, 4, 5],
+        festivos: [],
+        horas: 8,
+        intervalos: ['08:00-12:00', '13:00-17:00'],
+      },
+      tareas: [],
+      recursos: [],
+      bases: [],
+      vista: 'Diagrama de Gantt',
+    };
+    if (demo) {
+      p.recursos = ['Dirección técnica', 'Topografía', 'Cuadrilla A', 'Instalaciones', 'Acabados'].map(
+        (n, i) => recurso(n, [45, 32, 28, 35, 30][i]),
+      );
+      p.tareas = [
+        ['Planificación'],
+        ['Replanteo', 2, '', 1],
+        ['Estudio del terreno', 3, '2', 2],
+        ['Planos de ejecución', 4, '3CC+1d', 1],
+        ['Aprobación', 0, '3;4'],
+        ['Cimentación'],
+        ['Limpieza del terreno', 2, '5', 3],
+        ['Excavación', 3, '7', 3],
+        ['Armado de zapatas', 2, '8', 3],
+        ['Hormigonado', 1, '9', 3],
+        ['Curado', 4, '10'],
+        ['Estructura'],
+        ['Pilares', 3, '11', 3],
+        ['Vigas y losas', 4, '13', 3],
+        ['Cerramientos', 3, '14', 3],
+        ['Cubierta', 2, '14', 3],
+        ['Estructura terminada', 0, '15;16'],
+        ['Instalaciones y entrega'],
+        ['Red eléctrica', 3, '17', 4],
+        ['Fontanería', 2, '17', 4],
+        ['Revestimientos', 4, '19;20', 5],
+        ['Pintura', 2, '21', 5],
+        ['Inspección final', 1, '22', 1],
+        ['Entrega de obra', 0, '23'],
+      ].map(([n, d, l, r], i) => ({
+        ...tarea(n, (d ?? 1) + 'd', l, d == null ? 0 : 1),
+        recursos: r ? p.recursos[r - 1].nombre : '',
+        avance: i < 7 ? 100 : i === 7 ? 50 : 0,
+      }));
+    }
+    return p;
+  }
+  function calcular(p, preliminary = false) {
+    let baseline;
+    if (p.nivelar && !preliminary) {
+      calcular(p, true);
+      baseline = Object.fromEntries(
+        p.tareas.map((t) => [t.id, { early: t.earlyM, late: t.lateF, start: t.sm, end: t.fm }]),
+      );
+    }
+    for (const t of p.tareas) t.cortes = [];
+    const backward = p.desdeFin && validDate(p.finObjetivo);
+
+    const c = p.calendario,
+      a = p.tareas,
+      { standard, get, base, unit, names } = planTime(p);
+    let stack = [],
+      nums = [],
+      queue = [],
+      orden = [],
+      asignaciones = [],
+      rec = new Map(
+        p.recursos.map((r, i) => [r.nombre, Object.assign(r, { id: i + 1, trabajo: 0, costo: 0 })]),
+      );
+    a.forEach((t, i) => {
+      let n = (t.nivel = Math.max(0, Math.min(stack.length, t.nivel || 0)));
+      stack.length = n;
+      nums.length = n + 1;
+      nums[n] = (nums[n] || 0) + 1;
+      t.wbs = nums.join('.');
+      t.id = i + 1;
+      t.resumen = !!(a[i + 1]?.nivel > n);
+      t.padre = stack[n - 1]?.id || 0;
+      stack.push(t);
+      t.deps = links(t.pred, c.horas);
+      t.sucesoras = [];
+      t.pend = t.deps.length;
+      const [len, e] = dur(t.duracion, c.horas);
+      t.e = e;
+      t.minutos = t.activa ? Math.round(len * (e ? DAY : unit)) : 0;
+      if (t.activa && +t.tipo === 2 && t.fijo > 0 && names(t).length && t.unidades > 0)
+        t.minutos = Math.round((t.fijo * 60 * 100) / (t.unidades * names(t).length));
+      t.d = rounded(t.minutos / (e ? DAY : unit));
+      t.interrupcion = null;
+      t.trabajo = 0;
+      t.costo = t.activa ? Number(t.costoFijo || 0) : 0;
+      t.hito = !t.d;
+      t.exceso = false;
+      t.cierre = t.hito && !t.manual && t.deps.some((l) => l.tipo === 'FC');
+      if (!t.pend) queue.push(t);
+    });
+    for (let t of a)
+      for (let l of t.deps) {
+        let f = a[l.id - 1];
+        if (!f) throw Error('No existe la tarea ' + l.id);
+        if ((f.resumen || t.resumen) && !(f.projectUID && t.projectUID))
+          throw Error('Vincula las subtareas del resumen');
+        f.sucesoras.push({ id: t.id, link: l });
+      }
+    const baseStart = base * DAY;
+    const constraintPoint = (t, finish) => {
+      const d = dia(t.fecha) * DAY;
+      if (t.fechaExacta?.slice(0, 10) === t.fecha && t.fechaExacta.length >= 16)
+        return d + minute(t.fechaExacta.slice(11, 16));
+      return d + (finish ? DAY : 0);
+    };
+    const offset = (t, l) => Math.round(l.pct ? (t.minutos * l.lag) / 100 : l.lag * unit);
+    const bounds = (t) => {
+      const cuts = mergeCuts([
+        ...(t.pausas || []).map(pauseRange),
+        ...(t.cortes || []),
+        ...(t.interrupcion ? [t.interrupcion] : []),
+      ]);
+      const axis = t.resumen ? standard : cuts.length ? get({ ...t, pausas: [], cortes: [] }) : get(t);
+      const fraction = (d, x, fallback) => {
+        const ranges = axis.slots(d);
+        let used = 0,
+          total = 0;
+        for (const [a, b] of ranges) {
+          total += b - a;
+          used += Math.max(0, Math.min(x - d * DAY, b) - a);
+        }
+        return total ? used / total : fallback;
+      };
+      t.fracInicio = fraction(t.s, t.sm, 0);
+      t.fracFin = fraction(t.f, t.fm, 1);
+      t.huecos = [];
+      const width = t.f - t.s + t.fracFin - t.fracInicio;
+      const position = (x) => {
+        const d = dayOf(x);
+        return (d - t.s + fraction(d, x, 0) - t.fracInicio) / width;
+      };
+      if (width > 0 && !t.resumen)
+        for (const [a, b] of cuts) {
+          if (a <= t.sm || b >= t.fm || axis.span(a, b) <= 0) continue;
+          const x = position(a),
+            y = position(b);
+          if (y > x) t.huecos.push([x, y]);
+        }
+      t.huecos = mergeCuts(t.huecos);
+      t.progresoBarra = null;
+      if (t.avance > 0 && t.avance < 100 && !t.resumen && !t.hito && !t.e) {
+        const stop = get(t).move(t.sm, Math.round((t.minutos * t.avance) / 100));
+        const d = dayOf(stop - (stop > t.sm && stop % DAY === 0 ? 1 : 0));
+        const width = t.f - t.s + t.fracFin - t.fracInicio;
+        if (width > 0)
+          t.progresoBarra = Math.min(1, Math.max(0, (d - t.s + fraction(d, stop, 1) - t.fracInicio) / width));
+      }
+    };
+    const setTimes = (t, start, end) => {
+      t.sm = start;
+      t.fm = end;
+      t.s = dayOf(start);
+      t.f = dayOf(end - (end > start && end % DAY === 0 ? 1 : 0));
+      t.cierre = t.hito && start > t.s * DAY && get(t).end(start) === start && get(t).start(start) !== start;
+      bounds(t);
+      t.horaInicio = clock(start - t.s * DAY);
+      t.horaFin = clock(end - t.f * DAY);
+    };
+    const level = baseline ? leveler(p, get, names, rec, baseline) : null;
+    if (level && !backward) queue = level.order(false);
+    let finish = -Infinity;
+    for (const t of queue) {
+      t.topo = orden.length;
+      orden.push(t);
+      const cal = get(t),
+        n = t.minutos;
+      const normalized = (x) => (n ? cal.start(x) : x);
+      const fromFinish = (x) => cal.move(x, -n);
+      let cursor = baseStart;
+      for (const l of t.deps) {
+        const f = a[l.id - 1];
+        let point = standard.move(l.tipo[0] === 'F' ? f.fm : f.sm, offset(f, l));
+        if (l.tipo[1] === 'F') point = fromFinish(point);
+        cursor = Math.max(cursor, point);
+      }
+      const earliest = normalized(cursor);
+      if (t.hito && cursor === baseStart) cursor = cal.start(cursor);
+      const k = +t.restriccion;
+      t.conflicto = '';
+      if (t.fecha && k >= 2) {
+        const ref = [3, 6, 7].includes(k)
+          ? fromFinish(cal.end(constraintPoint(t, true)))
+          : cal.start(constraintPoint(t, false));
+        cursor = k < 4 ? ref : k % 2 ? Math.min(cursor, ref) : Math.max(cursor, ref);
+      }
+      if (t.manual && t.inicio) cursor = dia(t.inicio) * DAY;
+      if (p.reprogramar && t.avance === 0 && !t.manual && !t.resumen)
+        cursor = Math.max(cursor, (dia(p.reprogramar) + 1) * DAY);
+      if (level && !backward) cursor = level.fit(t, cursor, false);
+      let start = n ? get(t).start(cursor) : cursor;
+      if (t.hito && !t.deps.length) start = cal.start(cursor);
+      let end = get(t).move(start, n);
+      t.earlyM = start;
+      if (p.reprogramar && t.avance > 0 && t.avance < 100 && !t.manual && !t.resumen) {
+        const done = Math.round((n * t.avance) / 100),
+          stop = cal.move(start, done),
+          resume = cal.start(Math.max(stop, (dia(p.reprogramar) + 1) * DAY));
+        if (resume > cal.start(stop)) {
+          t.interrupcion = [stop, resume];
+          end = cal.move(resume, n - done);
+        }
+      }
+      if (start < earliest && t.deps.length)
+        t.conflicto = 'La fecha impuesta adelanta la tarea respecto a sus predecesoras.';
+      if (t.limite && end > (dia(t.limite) + 1) * DAY) t.conflicto = 'Fecha límite superada.';
+      setTimes(t, start, end);
+      if (!t.resumen) {
+        finish = Math.max(finish, end);
+        if (level && !backward) level.reserve(t);
+      }
+      if (!level || backward)
+        for (const l of t.sucesoras) {
+          let u = a[l.id - 1];
+          if (!--u.pend) queue.push(u);
+        }
+    }
+    if (orden.length !== a.length) throw Error('Dependencia circular. Se canceló la operación.');
+    if (!Number.isFinite(finish)) finish = baseStart;
+    const target = backward ? standard.end((dia(p.finObjetivo) + 1) * DAY) : finish;
+    let fin = backward ? -Infinity : base;
+    for (const t of level && backward ? level.order(true) : orden.reverse()) {
+      const cal = get(t),
+        n = t.minutos;
+      const endLimit = t.limite ? Math.min(target, cal.end((dia(t.limite) + 1) * DAY)) : target;
+      let late = cal.move(endLimit, -n);
+      for (const { id, link: l } of t.sucesoras) {
+        const u = a[id - 1];
+        let v = standard.move(l.tipo[1] === 'C' ? u.lateM : u.lateF, -offset(t, l));
+        if (l.tipo[0] === 'F') v = cal.move(v, -n);
+        else if (n) v = cal.move(v + 1, -1);
+        late = Math.min(late, v);
+      }
+      if (t.fecha && [2, 3, 5, 7].includes(+t.restriccion)) {
+        late = Math.min(
+          late,
+          [3, 7].includes(+t.restriccion)
+            ? cal.move(cal.end(constraintPoint(t, true)), -n)
+            : cal.start(constraintPoint(t, false)),
+        );
+      }
+      if (
+        (backward || +t.restriccion === 1) &&
+        !t.manual &&
+        !t.resumen &&
+        ![2, 3].includes(+t.restriccion) &&
+        !t.interrupcion &&
+        !(backward && t.avance && level)
+      ) {
+        if (t.fecha && [4, 6].includes(+t.restriccion) && late < t.sm) {
+          t.conflicto = 'La restricción impide cumplir la fecha final.';
+          late = t.sm;
+        }
+        if (level && backward && n) {
+          const end = level.fit(t, cal.move(late, n), true);
+          late = get(t).move(end, -n);
+        }
+        setTimes(t, late, get(t).move(late, n));
+      }
+      t.desplazada = !!baseline && (backward ? t.fm < baseline[t.id].end : t.sm > baseline[t.id].start);
+      if (!t.resumen) fin = Math.max(fin, t.f);
+      if (level && backward) level.reserve(t);
+      t.lateM = t.manual || backward ? t.sm : late;
+      t.lateF = backward ? t.fm : get(t).move(t.lateM, n);
+      if (backward && t.fm > target) t.conflicto = 'La tarea termina después del fin del proyecto.';
+      t.late = dayOf(t.lateM);
+      t.holgura = rounded(cal.span(t.sm, t.lateM) / unit);
+      t.critica = t.activa && t.avance < 100 && t.holgura <= 0;
+      if (t.resumen) {
+        t.sm = t.s = Infinity;
+        t.fm = t.f = -Infinity;
+        t.avance = 0;
+        continue;
+      }
+      const assigned = t.activa ? names(t) : [];
+      for (let n of assigned) {
+        let r = rec.get(n);
+        if (!r) {
+          r = recurso(n);
+          r.id = p.recursos.push(r);
+          rec.set(n, r);
+        }
+        let trabajo =
+            +t.tipo === 2 && t.fijo != null
+              ? t.fijo / assigned.length
+              : (t.d * c.horas * t.unidades) / 100 / (t.esfuerzo ? assigned.length : 1),
+          costo = trabajo * r.tarifa + Number(r.uso);
+        r.trabajo += trabajo;
+        r.costo += costo;
+        t.trabajo += trabajo;
+        t.costo += costo;
+        asignaciones.push({
+          tarea: t.id,
+          recurso: r.id,
+          unidades: t.unidades,
+          trabajo,
+          costo,
+          s: t.s,
+          f: t.f,
+        });
+      }
+    }
+    for (let i = a.length - 1; i >= 0; i--) {
+      let t = a[i];
+      if (t.resumen) {
+        setTimes(t, t.sm, t.fm);
+        t.minutos = standard.span(t.sm, t.fm);
+        t.d = rounded(t.minutos / unit);
+        t.avance = Math.round(t.avance / t.peso);
+        t.hito = false;
+      }
+      // Las fechas son índices de días UTC. Un hito no consume una jornada.
+      t.plazo = t.hito ? 0 : t.f - t.s + 1;
+      if (t.padre) {
+        let r = a[t.padre - 1];
+        if (r.s === Infinity) {
+          r.peso = 0;
+          r.critica = false;
+          r.holgura = Infinity;
+        }
+        r.holgura = Math.min(r.holgura, t.holgura);
+        r.sm = Math.min(r.sm, t.sm);
+        r.fm = Math.max(r.fm, t.fm);
+        r.s = Math.min(r.s, t.s);
+        r.f = Math.max(r.f, t.f);
+        r.costo += t.costo;
+        r.trabajo += t.trabajo;
+        r.avance += t.avance * (t.d || 1);
+        r.peso += t.d || 1;
+        r.critica ||= t.critica;
+      }
+    }
+    if (backward && a.length) {
+      const origin = Math.min(...a.filter((t) => !t.resumen).map((t) => t.sm));
+      for (const t of [...orden].sort((x, y) => x.topo - y.topo)) {
+        if (t.resumen) {
+          t.earlyM = t.sm;
+          t.earlyF = t.fm;
+          t.holgura = Infinity;
+          t.critica = false;
+          continue;
+        }
+        const cal = get(t);
+        let early = origin;
+        for (const link of t.deps) {
+          const pred = a[link.id - 1];
+          let x = standard.move(link.tipo[0] === 'F' ? pred.earlyF : pred.earlyM, offset(pred, link));
+          if (link.tipo[1] === 'F') x = cal.move(x, -t.minutos);
+          early = Math.max(early, x);
+          const actual = standard.move(link.tipo[0] === 'F' ? pred.fm : pred.sm, offset(pred, link));
+          if (actual > (link.tipo[1] === 'F' ? t.fm : t.sm))
+            t.conflicto = 'La dependencia impide cumplir la fecha final.';
+        }
+        if (t.manual || [2, 3].includes(+t.restriccion)) early = t.sm;
+        if (t.fecha && [4, 6].includes(+t.restriccion))
+          early = Math.max(
+            early,
+            +t.restriccion === 4
+              ? cal.start(constraintPoint(t, false))
+              : cal.move(cal.end(constraintPoint(t, true)), -t.minutos),
+          );
+        t.earlyM = t.minutos ? cal.start(early) : early;
+        t.earlyF = cal.move(t.earlyM, t.minutos);
+        t.holgura = rounded(cal.span(t.earlyM, t.sm) / unit);
+        t.critica = t.activa && t.avance < 100 && t.holgura <= 0;
+      }
+      for (let i = a.length - 1; i >= 0; i--) {
+        const t = a[i];
+        if (t.padre) {
+          const parent = a[t.padre - 1];
+          parent.holgura = Math.min(parent.holgura, t.holgura);
+          parent.critica ||= t.critica;
+        }
+      }
+    }
+    // Barrido de intervalos por recurso. Los cierres preceden a las altas del día siguiente.
+    const events = new Map();
+    for (const z of asignaciones) {
+      if (!z.trabajo) continue;
+      const task = a[z.tarea - 1];
+      if (!events.has(z.recurso)) events.set(z.recurso, []);
+      eachShift(task, get(task), (s, f) => events.get(z.recurso).push([s, 1, z], [f, -1, z]));
+    }
+    for (const [id, group] of events) {
+      let total = 0,
+        active = new Set(),
+        over = false;
+      group.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      for (const [, sign, z] of group) {
+        total += z.unidades * sign;
+        if (sign > 0) active.add(z);
+        else active.delete(z);
+        if (total > p.recursos[id - 1].max) {
+          if (!over) for (const v of active) a[v.tarea - 1].exceso = true;
+          if (sign > 0) a[z.tarea - 1].exceso = true;
+          over = true;
+        } else over = false;
+      }
+    }
+    p.comienzoCalculado = a.length ? iso(Math.min(...a.map((t) => t.s))) : p.inicio;
+    p.asignaciones = asignaciones;
+    p.fin = iso(Number.isFinite(fin) ? fin : base);
+    if (p.nativo) {
+      p.nativo.vigente = firma(p) === p.nativo.firma;
+      if (p.nativo.vigente) {
+        for (const t of a) {
+          const v = p.nativo.tareas[t.projectUID];
+          if (!v) continue;
+          t.sm = v.sm ?? v.s * DAY + 480;
+          t.fm = v.fm ?? v.f * DAY + (t.hito ? 480 : 1020);
+          t.horaInicio = clock(t.sm - v.s * DAY);
+          t.horaFin = clock(t.fm - v.f * DAY);
+          t.s = v.s;
+          t.f = v.f;
+          bounds(t);
+          t.d = v.d;
+          t.avance = v.avance;
+          t.costo = v.costo;
+          t.trabajo = v.trabajo;
+          t.plazo = t.hito ? 0 : t.f - t.s + 1;
+          t.critica = v.critica;
+          t.holgura = v.holgura;
+        }
+        for (const r of p.recursos) {
+          const v = p.nativo.recursos[r.projectUID];
+          if (v) {
+            r.costo = v.costo;
+            r.trabajo = v.trabajo;
+          }
+        }
+        for (const z of asignaciones) {
+          const t = a[z.tarea - 1];
+          z.s = t.s;
+          z.f = t.f;
+        }
+        p.fin = p.nativo.fin;
+      }
+    }
+    return p;
+  }
+  // El gráfico mide días naturales. El porcentaje se aplica a los días de trabajo.
+  function fraccionBarra(t, calendario) {
+    if (Number.isFinite(t.progresoBarra)) return t.progresoBarra;
+    const ratio = t.avance / 100;
+    const span = t.f - t.s + 1;
+    if (!ratio || ratio === 1 || t.e || t.d === span || t.hito || t.resumen) return ratio;
+    let pending = (t.d * t.avance) / 100;
+    for (let d = t.s; d <= t.f; d++) {
+      if (!calendario.dias.includes((((d + 4) % 7) + 7) % 7) || calendario.festivos.includes(iso(d)))
+        continue;
+      if (pending <= 1) return (d - t.s + pending) / span;
+      pending--;
+    }
+    return ratio;
+  }
+  function editarSucesoras(p, origen, texto) {
+    const nuevas = links(texto, p.calendario.horas);
+    const id = p.tareas.indexOf(origen) + 1;
+    const destinos = new Set();
+    for (const l of nuevas) {
+      if (!p.tareas[l.id - 1]) throw Error('No existe la tarea ' + l.id);
+      if (l.id === id) throw Error('Una tarea no puede ser su propia sucesora');
+      if (destinos.has(l.id)) throw Error('Sucesora repetida ' + l.id);
+      destinos.add(l.id);
+    }
+    for (const t of p.tareas) {
+      if (!t.pred) continue;
+      const prev = t.pred.split(/[;,]/);
+      const keep = prev.filter((s) => Number(s.trim().match(/^\d+/)?.[0]) !== id);
+      if (keep.length !== prev.length) t.pred = keep.join(';');
+    }
+    for (const l of nuevas) {
+      const t = p.tareas[l.id - 1];
+      const lag = l.lag ? (l.lag > 0 ? '+' : '') + l.lag + (l.pct ? '%' : 'd') : '';
+      t.pred = [t.pred, id + l.tipo + lag].filter(Boolean).join(';');
+    }
+  }
+  function base(p, i = 0) {
+    p.bases[i] = p.tareas.map(({ uid, s, f, d, trabajo, costo }) => ({ uid, s, f, d, trabajo, costo }));
+  }
+  function intercambio(source, mpp = false) {
+    const p = structuredClone(source);
+    p.otrosCalendarios ??= [];
+    for (const t of p.tareas) {
+      if (t.resumen || t.manual) continue;
+      if (p.desdeFin && !t.restriccion) t.restriccion = 1;
+      if (t.fechaExacta?.slice(0, 10) !== t.fecha) delete t.fechaExacta;
+      if (t.desplazada && +t.restriccion <= 1) {
+        t.restriccion = p.desdeFin ? 7 : 4;
+        t.fecha = iso(t.restriccion === 7 ? t.f : t.s);
+        t.fechaExacta = stamp(t.restriccion === 7 ? t.fm : t.sm);
+      }
+      const cuts = mergeCuts([...(t.pausas || []).map(pauseRange), ...(t.cortes || [])]);
+      if (!cuts.length) continue;
+      const c = structuredClone(p.otrosCalendarios.find((c) => c.nombre === t.calendario) || p.calendario);
+      const affected = new Set();
+      for (const [a, b] of cuts) for (let d = dayOf(a); d <= dayOf(b - 1); d++) affected.add(d);
+      const dates = expand(c.excepciones);
+      for (const f of c.festivos) if (!dates.has(f)) dates.set(f, { nombre: 'Festivo', turnos: [] });
+      for (const [f, turnos] of Object.entries(c.especiales || {}))
+        dates.set(f, { nombre: 'Horario especial', turnos });
+      for (const d of affected) {
+        const shifts = jornada(c, d);
+        if (shifts.length) dates.set(iso(d), { nombre: 'Interrupción', turnos: exclude(shifts, d, cuts) });
+      }
+      aplicar(
+        c,
+        [...dates].map(([f, x]) => ({ ...x, desde: f, hasta: f })),
+      );
+      c.nombre = 'Pausas de tarea ' + t.id;
+      while (p.otrosCalendarios.some((x) => x.nombre === c.nombre)) c.nombre += '*';
+      p.otrosCalendarios.push(c);
+      t.calendario = c.nombre;
+      t.pausas = [];
+      t.cortes = [];
+    }
+    return p;
+  }
+  function firma(p) {
+    return JSON.stringify([
+      p.inicio,
+      p.desdeFin,
+      p.finObjetivo,
+      p.nivelar,
+      p.ordenNivel,
+      p.dividirNivel,
+      p.soloHolgura,
+      p.reprogramar,
+      p.calendario,
+      p.otrosCalendarios,
+      p.tareas.map((t) => [
+        t.projectUID,
+        t.limite,
+        t.fijo,
+        t.esfuerzo,
+        t.calendario,
+        t.pausas,
+        t.prioridad,
+        t.ignorarCalendario,
+        t.duracion,
+        t.pred,
+        t.nivel,
+        t.activa,
+        t.manual,
+        t.inicio,
+        t.fecha,
+        t.fechaExacta,
+        t.restriccion,
+        t.tipo,
+        t.recursos,
+        t.unidades,
+        t.costoFijo,
+        t.resumen ? null : t.avance,
+      ]),
+      p.recursos.map((r) => [r.projectUID, r.nombre, r.tarifa, r.extra, r.uso, r.max, r.calendario]),
+    ]);
+  }
+  return {
+    intercambio,
+    pauseRange,
+    mergeCuts,
+    exclude,
+    firma,
+    clock,
+    stamp,
+    minute,
+    semana,
+    ranges,
+    rangeText,
+    validDate,
+    expand,
+    aplicar,
+    jornada,
+    planTime,
+    dia,
+    iso,
+    dur,
+    links,
+    tarea,
+    recurso,
+    nuevo,
+    calcular,
+    base,
+    fraccionBarra,
+    editarSucesoras,
+  };
+})();
+if (typeof module !== 'undefined') module.exports = Motor;
+
+</script>
+<script>
+const Archivos = (() => {
+  const safe = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  const tag = (k, v) => '<' + k + '>' + v + '</' + k + '>';
+  const fields = (o) =>
+    Object.entries(o)
+      .map(([k, v]) => tag(k, safe(v)))
+      .join('');
+  const partial = (t) => !t.resumen && !!t.recursos && t.avance > 0 && t.avance < 100;
+  // Campos de tarea pjTaskText1, pjTaskText2 y pjTaskText3 (PjField).
+  const textFields = [188743731, 188743734, 188743737].map((FieldID, i) => ({
+    FieldID,
+    key: 'texto' + (i + 1),
+    FieldName: 'Text' + (i + 1),
+  }));
+  function xml(source) {
+    const p = Motor.intercambio(source);
+    const used = textFields.filter(({ key }) => p.aliasTexto?.[key] || p.tareas.some((t) => t[key]));
+    const definitions = used
+      .map(({ key, FieldID, FieldName }) =>
+        tag(
+          'ExtendedAttribute',
+          fields({
+            FieldID,
+            FieldName,
+            Alias: p.aliasTexto?.[key] || (key === 'texto1' ? 'Ítem' : 'Texto' + key.slice(-1)),
+          }),
+        ),
+      )
+      .join('');
+    const date = (d, end = false) => Motor.iso(d) + (end ? 'T17:00:00' : 'T08:00:00'),
+      hours = (n) => 'PT' + Math.floor(Math.round(n * 60) / 60) + 'H' + (Math.round(n * 60) % 60) + 'M0S',
+      cal = p.calendario;
+    const workday = (d) => cal.dias.includes((((d + 4) % 7) + 7) % 7) && !cal.festivos.includes(Motor.iso(d));
+    const { get: calFor } = Motor.planTime(p);
+    const progress = (t) => {
+      if (!t.avance || t.resumen || !t.d) return {};
+      if (t.avance === 100) return { Stop: Motor.stamp(t.fm), Resume: Motor.stamp(t.fm) };
+      const k = calFor(t),
+        stop = k.move(t.sm, Math.round((t.minutos * t.avance) / 100));
+      return { Stop: Motor.stamp(stop), Resume: Motor.stamp(t.interrupcion?.[1] ?? k.start(stop)) };
+    };
+    function phases(a, uid) {
+      const t = p.tareas[a.tarea - 1];
+      if (!partial(t) || !t.minutos || t.e) return '';
+      const k = calFor(t),
+        { Stop, Resume } = progress(t);
+      let actual = Math.round((t.minutos * t.avance) / 100),
+        parts = '';
+      const part = (Type, Start, Finish, len) =>
+        tag(
+          'TimephasedData',
+          fields({ Type, UID: uid, Start, Finish, Unit: 1, Value: hours((a.trabajo * len) / t.minutos) }),
+        );
+      for (let d = t.s; d <= t.f; d++) {
+        let lo = Math.max(t.sm, d * 1440),
+          hi = Math.min(t.fm, (d + 1) * 1440);
+        if (t.interrupcion && lo >= t.interrupcion[0]) lo = Math.max(lo, t.interrupcion[1]);
+        if (hi <= lo) continue;
+        const total = k.span(lo, hi),
+          done = Math.min(actual, total);
+        if (!total) continue;
+        const start = Motor.stamp(k.start(lo)),
+          end = Motor.stamp(d === t.f ? hi : k.start(hi));
+        if (done) parts += part(2, start, done === total ? end : Stop, done);
+        if (done < total) parts += part(1, done ? Resume : start, end, total - done);
+        actual -= done;
+      }
+      return parts;
+    }
+    const baseline = (t) =>
+      p.bases
+        .map((b, i) => {
+          let z = b?.find((a) => a.uid === t.uid);
+          return z
+            ? tag(
+                'Baseline',
+                fields({
+                  Number: i,
+                  Start: date(z.s, !z.d && t.cierre),
+                  Finish: date(z.f, !!z.d || t.cierre),
+                  Duration: hours(z.d * cal.horas),
+                  Work: hours(z.trabajo),
+                  Cost: Math.round(z.costo * 100),
+                }),
+              )
+            : '';
+        })
+        .join('');
+    const calendars = [cal, ...(p.otrosCalendarios || [])];
+    const calendarId = (name) => calendars.findIndex((c) => c.nombre === name) + 1;
+    const slots = (rs) =>
+      tag(
+        'WorkingTimes',
+        rs
+          .map(([from, to]) =>
+            tag(
+              'WorkingTime',
+              fields({ FromTime: Motor.clock(from) + ':00', ToTime: Motor.clock(to) + ':00' }),
+            ),
+          )
+          .join(''),
+      );
+    const calendar = calendars
+      .map((c, i) => {
+        const names = Motor.expand(c.excepciones);
+        const dates = [...new Set([...c.festivos, ...Object.keys(c.especiales || {})])].sort();
+        const week = Array.from({ length: 7 }, (_, k) => {
+          const rs = Motor.semana(c, k);
+          return tag(
+            'WeekDay',
+            fields({ DayType: k + 1, DayWorking: +!!rs.length }) + (rs.length ? slots(rs) : ''),
+          );
+        }).join('');
+        const exceptions = dates
+          .map((f) => {
+            const rs = c.especiales?.[f];
+            return tag(
+              'Exception',
+              tag('EnteredByOccurrences', 0) +
+                tag('TimePeriod', fields({ FromDate: f + 'T00:00:00', ToDate: f + 'T23:59:00' })) +
+                fields({
+                  Occurrences: 1,
+                  Name: names.get(f)?.nombre || 'Festivo',
+                  Type: 1,
+                  DayWorking: +!!rs,
+                }) +
+                (rs ? slots(rs) : ''),
+            );
+          })
+          .join('');
+        return tag(
+          'Calendar',
+          fields({ UID: i + 1, Name: c.nombre || 'Estándar', IsBaseCalendar: 1, BaseCalendarUID: -1 }) +
+            tag('WeekDays', week) +
+            tag('Exceptions', exceptions),
+        );
+      })
+      .join('');
+    const leaves = new Set(p.tareas.filter((t) => !t.resumen).map((t) => t.uid));
+    const summary = p.bases
+      .map((b, i) => {
+        if (!b?.length) return '';
+        const rows = b.filter((a) => leaves.has(a.uid));
+        if (!rows.length) return '';
+        const start = Math.min(...rows.map((z) => z.s)),
+          finish = Math.max(...rows.map((z) => z.f));
+        if (!Number.isFinite(start) || !Number.isFinite(finish) || finish - start > 200000)
+          throw Error('Fechas de línea base no válidas');
+        let days = 0;
+        for (let d = start; d <= finish; d++) if (workday(d)) days++;
+        return tag(
+          'Baseline',
+          fields({
+            Number: i,
+            Start: date(start),
+            Finish: date(finish, true),
+            Duration: hours(days * cal.horas),
+            Work: hours(rows.reduce((n, r) => n + r.trabajo, 0)),
+            Cost: Math.round(rows.reduce((n, r) => n + r.costo, 0) * 100),
+          }),
+        );
+      })
+      .join('');
+    const tasks = p.tareas
+      .map((t) =>
+        tag(
+          'Task',
+          fields({
+            UID: t.id,
+            ID: t.id,
+            Name: t.nombre,
+            Active: +t.activa,
+            Manual: +t.manual,
+            Type: [0, 1, 2][t.tipo],
+            IsNull: 0,
+            WBS: t.wbs,
+            OutlineLevel: t.nivel + 1,
+            Start: Motor.stamp(t.sm),
+            Finish: Motor.stamp(t.fm),
+            Duration: hours(t.d * cal.horas),
+            ...(t.manual
+              ? {
+                  ManualStart: Motor.stamp(t.sm),
+                  ManualFinish: Motor.stamp(t.fm),
+                  ManualDuration: hours(t.d * cal.horas),
+                }
+              : {}),
+            DurationFormat: t.e ? 8 : 7,
+            Work: hours(t.trabajo),
+            ...progress(t),
+            EffortDriven: +t.esfuerzo,
+            Milestone: +t.hito,
+            Summary: +t.resumen,
+            Critical: +t.critica,
+            FixedCost: Math.round((t.costoFijo || 0) * 100),
+            PercentComplete: t.avance,
+            PercentWorkComplete: t.trabajo ? t.avance : 0,
+            ...(!t.resumen
+              ? {
+                  ...(t.avance ? { ActualStart: Motor.stamp(t.sm) } : {}),
+                  ...(t.avance === 100 ? { ActualFinish: Motor.stamp(t.fm) } : {}),
+                  ActualDuration: hours((t.d * cal.horas * t.avance) / 100),
+                  ActualWork: hours((t.trabajo * t.avance) / 100),
+                  RegularWork: hours(t.trabajo),
+                  RemainingDuration: hours((t.d * cal.horas * (100 - t.avance)) / 100),
+                  RemainingWork: hours((t.trabajo * (100 - t.avance)) / 100),
+                }
+              : {}),
+            Priority: t.prioridad ?? 500,
+            ConstraintType: t.restriccion,
+            CalendarUID: calendarId(t.calendario) || -1,
+            IgnoreResourceCalendar: +!!t.ignorarCalendario,
+            ...(t.fecha
+              ? {
+                  ConstraintDate:
+                    t.fechaExacta ||
+                    Motor.stamp(
+                      [3, 6, 7].includes(+t.restriccion)
+                        ? calFor(t).end((Motor.dia(t.fecha) + 1) * 1440)
+                        : calFor(t).start(Motor.dia(t.fecha) * 1440),
+                    ),
+                }
+              : {}),
+            ...(t.limite ? { Deadline: t.limite + 'T17:00:00' } : {}),
+            ...(t.notas ? { Notes: t.notas } : {}),
+          }) +
+            t.deps
+              .map((l) =>
+                tag(
+                  'PredecessorLink',
+                  fields({
+                    PredecessorUID: l.id,
+                    Type: ['FF', 'FC', 'CF', 'CC'].indexOf(l.tipo),
+                    LinkLag: Math.round(l.lag * (l.pct ? 1 : cal.horas * 600)),
+                    LagFormat: l.pct ? 19 : 7,
+                  }),
+                ),
+              )
+              .join('') +
+            used
+              .map(({ key, FieldID }) =>
+                t[key] ? tag('ExtendedAttribute', fields({ FieldID, Value: t[key] })) : '',
+              )
+              .join('') +
+            baseline(t),
+        ),
+      )
+      .join('');
+    const res = p.recursos
+      .map((r) =>
+        tag(
+          'Resource',
+          fields({
+            UID: r.id,
+            ID: r.id,
+            Name: r.nombre,
+            Type: r.tipo === 'Trabajo' ? 1 : r.tipo === 'Costo' ? 2 : 0,
+            EmailAddress: r.email,
+            Group: r.grupo,
+            MaxUnits: r.max / 100,
+            StandardRate: r.tarifa,
+            StandardRateFormat: 2,
+            OvertimeRate: r.extra,
+            OvertimeRateFormat: 2,
+            CostPerUse: Math.round(r.uso * 100),
+            CalendarUID: r.id + calendars.length,
+          }),
+        ),
+      )
+      .join('');
+    const assign = p.asignaciones
+      .map((a, i) =>
+        tag(
+          'Assignment',
+          fields({
+            UID: i + 1,
+            TaskUID: a.tarea,
+            ResourceUID: a.recurso,
+            PercentWorkComplete: p.tareas[a.tarea - 1].avance,
+            ...(p.tareas[a.tarea - 1].avance ? { ActualStart: Motor.stamp(p.tareas[a.tarea - 1].sm) } : {}),
+            ActualWork: hours((a.trabajo * p.tareas[a.tarea - 1].avance) / 100),
+            Finish: Motor.stamp(p.tareas[a.tarea - 1].fm),
+            RegularWork: hours(a.trabajo),
+            RemainingWork: hours((a.trabajo * (100 - p.tareas[a.tarea - 1].avance)) / 100),
+            Start: Motor.stamp(p.tareas[a.tarea - 1].sm),
+            ...progress(p.tareas[a.tarea - 1]),
+            Units: a.unidades / 100,
+            Work: hours(a.trabajo),
+          }) + phases(a, i + 1),
+        ),
+      )
+      .join('');
+    return (
+      '<?xml version="1.0" encoding="UTF-8"?>\n<Project xmlns="http://schemas.microsoft.com/project">' +
+      fields({
+        SaveVersion: 14,
+        Name: p.nombre,
+        ScheduleFromStart: +!p.desdeFin,
+        StartDate:
+          (p.desdeFin && p.tareas.length ? Motor.iso(Math.min(...p.tareas.map((t) => t.s))) : p.inicio) +
+          'T' +
+          cal.intervalos[0].split('-')[0] +
+          ':00',
+        FinishDate: (p.desdeFin ? p.finObjetivo : p.fin) + 'T' + cal.intervalos.at(-1).split('-')[1] + ':00',
+        CurrencyDigits: 2,
+        CurrencySymbol: { EUR: '€', PEN: 'S/', USD: '$', GBP: '£' }[p.moneda] || p.moneda,
+        CurrencyCode: p.moneda,
+        CalendarUID: 1,
+        DefaultStartTime: '08:00:00',
+        DefaultFinishTime: '17:00:00',
+        MinutesPerDay: cal.horas * 60,
+        MinutesPerWeek: cal.dias.length * cal.horas * 60,
+        DaysPerMonth: 20,
+        DefaultTaskType: 0,
+        DurationFormat: 7,
+        WorkFormat: 2,
+        EditableActualCosts: 0,
+        HonorConstraints: 0,
+        NewTasksEffortDriven: 0,
+        SplitsInProgressTasks: 1,
+        SpreadActualCost: 0,
+        SpreadPercentComplete: 0,
+        TaskUpdatesResource: 1,
+        MoveCompletedEndsBack: 0,
+        MoveRemainingStartsBack: 0,
+        MoveRemainingStartsForward: 0,
+        MoveCompletedEndsForward: 0,
+        ProjectExternallyEdited: 0,
+        ActualsInSync: 0,
+      }) +
+      (definitions ? tag('ExtendedAttributes', definitions) : '') +
+      tag(
+        'Calendars',
+        calendar +
+          p.recursos
+            .map((r) =>
+              tag(
+                'Calendar',
+                fields({
+                  UID: r.id + calendars.length,
+                  Name: r.nombre,
+                  IsBaseCalendar: 0,
+                  BaseCalendarUID: calendarId(r.calendario) || 1,
+                }),
+              ),
+            )
+            .join(''),
+      ) +
+      tag(
+        'Tasks',
+        (summary
+          ? tag(
+              'Task',
+              fields({
+                UID: 0,
+                ID: 0,
+                Name: p.nombre,
+                Active: 1,
+                Manual: 0,
+                Type: 1,
+                WBS: '0',
+                OutlineLevel: 0,
+                Start: (p.desdeFin ? p.comienzoCalculado || p.inicio : p.inicio) + 'T08:00:00',
+                Finish: p.fin + 'T17:00:00',
+                Summary: 1,
+              }) + summary,
+            )
+          : '') + tasks,
+      ) +
+      tag('Resources', res) +
+      tag('Assignments', assign) +
+      '<!--ProyectoWeb:' +
+      encodeURIComponent(JSON.stringify(source)).replaceAll('-', '%2D') +
+      '--></Project>'
+    );
+  }
+  function leer(s, nativo = false) {
+    let ext = s.match(/<!--ProyectoWeb:([^]*?)-->/);
+    if (ext) {
+      let p = Motor.calcular(JSON.parse(decodeURIComponent(ext[1])));
+      if (xml(p) === s) return p;
+    }
+    let doc = new DOMParser().parseFromString(s, 'application/xml'),
+      root = doc.documentElement;
+    if (root.localName !== 'Project') throw Error('XML de Project no válido');
+    const all = (n, k) => [...n.getElementsByTagNameNS('*', k)],
+      get = (n, k, d = '') => [...n.children].find((x) => x.localName === k)?.textContent ?? d;
+    let p = Motor.nuevo(),
+      c = p.calendario,
+      ids = {},
+      res = {};
+    const definitions = [...root.children].find((n) => n.localName === 'ExtendedAttributes');
+    if (definitions)
+      for (const attr of definitions.children) {
+        const field = textFields.find((f) => f.FieldID === +get(attr, 'FieldID'));
+        if (field) (p.aliasTexto ??= {})[field.key] = get(attr, 'Alias') || 'Texto' + field.key.slice(-1);
+      }
+    p.nombre = get(root, 'Name', p.nombre);
+    p.inicio = get(root, 'StartDate', p.inicio).slice(0, 10);
+    p.moneda = get(root, 'CurrencyCode', 'EUR');
+    c.horas = Number(get(root, 'MinutesPerDay', 480)) / 60;
+    let cal = all(root, 'Calendar').find((n) => get(n, 'UID') === get(root, 'CalendarUID', '1'));
+    const list = all(root, 'Calendar');
+    const calName = (id) => {
+      const k = list.find((x) => get(x, 'UID') === id);
+      return k && k !== cal ? get(k, 'Name') : '';
+    };
+    function semana(cal, c) {
+      c.nombre = get(cal, 'Name');
+      c.turnos = {};
+      c.horas = p.calendario.horas;
+      c.intervalos ??= ['08:00-12:00', '13:00-17:00'];
+      const times = (n) =>
+        all(n, 'WorkingTime')
+          .map((v) => [
+            Motor.minute(get(v, 'FromTime').slice(0, 5)),
+            Motor.minute(get(v, 'ToTime').slice(0, 5)),
+          ])
+          .filter(([a, b]) => b > a);
+      const days = [...cal.children]
+        .filter((n) => n.localName === 'WeekDays')
+        .flatMap((n) => all(n, 'WeekDay'))
+        .filter((n) => get(n, 'DayWorking') === '1' && +get(n, 'DayType') > 0);
+      if (days.length) c.dias = days.map((n) => +get(n, 'DayType') - 1);
+      for (const n of days) {
+        const rows = times(n);
+        if (rows.length) c.turnos[+get(n, 'DayType') - 1] = rows;
+      }
+      if (days.length) c.intervalos = Motor.rangeText(Motor.semana(c, c.dias[0])).split(', ');
+      const exceptions = [];
+      for (const n of all(cal, 'Exception')) {
+        const desde = all(n, 'FromDate')[0]?.textContent.slice(0, 10),
+          hasta = all(n, 'ToDate')[0]?.textContent.slice(0, 10) || desde;
+        if (!desde) continue;
+        const anual = get(n, 'Type') === '2';
+        exceptions.push({
+          nombre: get(n, 'Name', 'Festivo'),
+          desde,
+          hasta: anual ? desde : hasta,
+          anual,
+          veces: Math.max(1, +get(n, 'Occurrences', 1)),
+          turnos: get(n, 'DayWorking') === '1' ? times(n) : [],
+        });
+      }
+      Motor.aplicar(c, exceptions);
+    }
+    if (cal) semana(cal, c);
+    p.otrosCalendarios = list
+      .filter((n) => n !== cal && get(n, 'IsBaseCalendar') === '1')
+      .map((n) => {
+        const other = { dias: [], festivos: [] };
+        semana(n, other);
+        return other;
+      })
+      .filter((k) => k.dias.length && k.nombre);
+    if (get(root, 'ScheduleFromStart') === '0') {
+      p.desdeFin = true;
+      p.finObjetivo = get(root, 'FinishDate').slice(0, 10);
+    }
+    for (let n of all(root, 'Resource'))
+      if (+get(n, 'UID')) {
+        let r = Motor.recurso(get(n, 'Name'), +get(n, 'StandardRate'));
+        Object.assign(r, {
+          calendario:
+            calName(
+              get(list.find((x) => get(x, 'UID') === get(n, 'CalendarUID')) || root, 'BaseCalendarUID'),
+            ) || 'Estándar',
+          max: get(n, 'MaxUnits', 1) * 100,
+          grupo: get(n, 'Group'),
+          extra: +get(n, 'OvertimeRate'),
+          uso: +get(n, 'CostPerUse') / 100,
+          projectUID: +get(n, 'UID'),
+          email: get(n, 'EmailAddress'),
+          tipo: ['Material', 'Trabajo', 'Costo'][+get(n, 'Type', 1)],
+        });
+        res[get(n, 'UID')] = r;
+        p.recursos.push(r);
+      }
+    let tasks = all(root, 'Task').filter((n) => +get(n, 'UID') && get(n, 'IsNull') !== '1');
+    tasks.forEach((n, i) => (ids[get(n, 'UID')] = i + 1));
+    const duration = (v) =>
+      Number(v.match(/([\d.]+)H/)?.[1] || 0) + Number(v.match(/([\d.]+)M/)?.[1] || 0) / 60;
+    for (let n of tasks) {
+      let pred = all(n, 'PredecessorLink')
+        .filter((l) => ids[get(l, 'PredecessorUID')])
+        .map((l) => {
+          let pct = get(l, 'LagFormat') === '19',
+            lag = get(l, 'LinkLag') / (pct ? 1 : c.horas * 600);
+          return (
+            ids[get(l, 'PredecessorUID')] +
+            ['FF', 'FC', 'CF', 'CC'][+get(l, 'Type', 1)] +
+            (lag ? (lag > 0 ? '+' : '') + lag + (pct ? '%' : 'd') : '')
+          );
+        })
+        .join(';');
+      let t = Motor.tarea(
+        get(n, 'Name'),
+        duration(get(n, 'Duration', 'PT8H')) / c.horas + (get(n, 'DurationFormat') === '8' ? 'ed' : 'd'),
+        pred,
+        get(n, 'OutlineLevel', 1) - 1,
+      );
+      Object.assign(t, {
+        projectUID: +get(n, 'UID'),
+        projectID: +get(n, 'ID'),
+        costoFijo: +get(n, 'FixedCost') / 100,
+        manual: get(n, 'Manual') === '1',
+        inicio: get(n, 'Start').slice(0, 10),
+        prioridad: +get(n, 'Priority', 500),
+        restriccion: +get(n, 'ConstraintType'),
+        fecha: get(n, 'ConstraintDate').slice(0, 10),
+        fechaExacta: get(n, 'ConstraintDate').slice(0, 19),
+        limite: get(n, 'Deadline').slice(0, 10),
+        tipo: +get(n, 'Type'),
+        calendario: calName(get(n, 'CalendarUID')),
+        ignorarCalendario: get(n, 'IgnoreResourceCalendar') === '1',
+        avance: +get(n, 'PercentComplete'),
+        notas: get(n, 'Notes'),
+        activa: get(n, 'Active') !== '0',
+      });
+      for (const attr of n.children) {
+        if (attr.localName !== 'ExtendedAttribute') continue;
+        const field = textFields.find((f) => f.FieldID === +get(attr, 'FieldID'));
+        if (field) t[field.key] = get(attr, 'Value');
+      }
+      p.tareas.push(t);
+      for (let b of all(n, 'Baseline')) {
+        let i = +get(b, 'Number');
+        if (i >= 0 && i < 10)
+          (p.bases[i] ??= []).push({
+            uid: t.uid,
+            s: Motor.dia(get(b, 'Start').slice(0, 10)),
+            f: Motor.dia(get(b, 'Finish').slice(0, 10)),
+            d: duration(get(b, 'Duration')) / c.horas,
+            trabajo: duration(get(b, 'Work')),
+            costo: +get(b, 'Cost') / 100,
+          });
+      }
+    }
+    for (let n of all(root, 'Assignment')) {
+      let t = p.tareas[ids[get(n, 'TaskUID')] - 1],
+        r = res[get(n, 'ResourceUID')];
+      if (t && r) {
+        t.recursos = [t.recursos, r.nombre].filter(Boolean).join(';');
+        t.unidades = get(n, 'Units', 1) * 100;
+      }
+    }
+    Motor.calcular(p);
+    if (nativo) {
+      const valores = (n) => ({ costo: +get(n, 'Cost') / 100, trabajo: duration(get(n, 'Work')) });
+      const rows = {},
+        resources = {};
+      tasks.forEach((n, i) => {
+        const t = p.tareas[i];
+        const start = Motor.dia(get(n, 'Start').slice(0, 10)),
+          end = Motor.dia(get(n, 'Finish').slice(0, 10));
+        if (!Number.isFinite(start) || !Number.isFinite(end) || end < start) return;
+        rows[t.projectUID] = {
+          ...valores(n),
+          sm: start * 1440 + Motor.minute(get(n, 'Start').slice(11, 16) || '08:00'),
+          fm: end * 1440 + Motor.minute(get(n, 'Finish').slice(11, 16) || '17:00'),
+          s: start,
+          f: end,
+          d: +(duration(get(n, 'Duration')) / c.horas).toFixed(3),
+          avance: +get(n, 'PercentComplete'),
+          critica: get(n, 'Critical') === '1',
+          holgura: +get(n, 'TotalSlack') / (600 * c.horas),
+        };
+      });
+      for (const n of all(root, 'Resource')) resources[get(n, 'UID')] = valores(n);
+      p.nativo = {
+        firma: Motor.firma(p),
+        tareas: rows,
+        recursos: resources,
+        fin: get(root, 'FinishDate', p.fin).slice(0, 10),
+      };
+      Motor.calcular(p);
+    }
+    return p;
+  }
+  return { xml, leer, partial };
+})();
+if (typeof module !== 'undefined') module.exports = Archivos;
+
+</script>
+<script>
+/* Adaptación local para lectura de mppwriter 0.4.0. Fuente https://github.com/kevinmcaleer/pymppwriter/tree/main/js
+MIT License
+
+Copyright (c) 2026 Kevin McAleer
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/
+function lectorMPP(){
+"use strict";
+const cfb=(()=>{
+/**
+ * Microsoft Compound File Binary (OLE2) containers — read and write.
+ *
+ * Enough of [MS-CFB] v3 (512-byte sectors, 64-byte mini sectors, 4096-byte
+ * mini-stream cutoff, DIFAT chains) to produce files Microsoft Project, Apache
+ * POI and olefile read, and to read the ones they write. Written from the
+ * public [MS-CFB] specification; a direct port of the Python implementation, so
+ * both produce the same bytes.
+ */
+const FREESECT = 0xffffffff;
+const ENDOFCHAIN = 0xfffffffe;
+const FATSECT = 0xfffffffd;
+const DIFSECT = 0xfffffffc;
+const NOSTREAM = 0xffffffff;
+const SECTOR = 512;
+const MINI_SECTOR = 64;
+const MINI_CUTOFF = 4096;
+const FAT_PER_SECTOR = SECTOR / 4;
+const DIFAT_PER_SECTOR = FAT_PER_SECTOR - 1; // the last dword chains onward
+const TYPE_STORAGE = 1;
+const TYPE_STREAM = 2;
+const TYPE_ROOT = 5;
+const MAGIC = Uint8Array.from([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]);
+/** A storage node: an ordered tree of child storages and streams. */
+class Storage {
+    /** Insertion-ordered, and a Map because JS objects reorder integer-like keys. */
+    children = new Map();
+    addStream(name, data) {
+        this.children.set(name, data);
+    }
+    addStorage(name) {
+        const existing = this.children.get(name);
+        if (existing instanceof Storage)
+            return existing;
+        const s = new Storage();
+        this.children.set(name, s);
+        return s;
+    }
+    /** `set("a/b/c", data)` creating intermediate storages. */
+    set(path, data) {
+        const parts = path.split("/");
+        let s = this;
+        for (const p of parts.slice(0, -1))
+            s = s.addStorage(p);
+        s.addStream(parts[parts.length - 1], data);
+    }
+    /** The stream at `path`, or undefined when it is absent or a storage. */
+    get(path) {
+        const node = this.node(path);
+        return node instanceof Uint8Array ? node : undefined;
+    }
+    storage(path) {
+        let s = this;
+        for (const p of path.split("/"))
+            s = s.addStorage(p);
+        return s;
+    }
+    node(path) {
+        let cur = this;
+        for (const p of path.split("/")) {
+            if (!(cur instanceof Storage))
+                return undefined;
+            cur = cur.children.get(p);
+        }
+        return cur;
+    }
+    /** Every stream path in the tree, depth first. */
+    paths(prefix = "") {
+        const out = [];
+        for (const [name, val] of this.children) {
+            const p = prefix ? `${prefix}/${name}` : name;
+            if (val instanceof Storage)
+                out.push(...val.paths(p));
+            else
+                out.push(p);
+        }
+        return out;
+    }
+}
+class Entry {
+    child = NOSTREAM;
+    left = NOSTREAM;
+    right = NOSTREAM;
+    start = ENDOFCHAIN;
+    size = 0;
+    index = -1;
+    clsid = new Uint8Array(16);
+    name;
+    etype;
+    data;
+    // plain assignment, not parameter properties: Node runs this file by
+    // stripping types, which only supports erasable syntax
+    constructor(name, etype, data) {
+        this.name = name;
+        this.etype = etype;
+        this.data = data;
+    }
+}
+function utf16le(name) {
+    const out = new Uint8Array(name.length * 2);
+    const view = new DataView(out.buffer);
+    for (let i = 0; i < name.length; i++)
+        view.setUint16(i * 2, name.charCodeAt(i), true);
+    return out;
+}
+function fromUtf16le(bytes) {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    let s = "";
+    for (let i = 0; i + 1 < bytes.byteLength; i += 2)
+        s += String.fromCharCode(view.getUint16(i, true));
+    return s;
+}
+/**
+ * [MS-CFB] 2.6.4 ordering: by UTF-16 name length first, then upper-cased code
+ * units. Exported because getting it wrong makes readers lose entries.
+ */
+function compareNames(a, b) {
+    if (a.length !== b.length)
+        return a.length - b.length;
+    const ua = a.toUpperCase();
+    const ub = b.toUpperCase();
+    for (let i = 0; i < ua.length; i++) {
+        const d = ua.charCodeAt(i) - ub.charCodeAt(i);
+        if (d !== 0)
+            return d;
+    }
+    return 0;
+}
+function buildTree(entries) {
+    if (entries.length === 0)
+        return NOSTREAM;
+    const mid = Math.floor(entries.length / 2);
+    const node = entries[mid];
+    node.left = buildTree(entries.slice(0, mid));
+    node.right = buildTree(entries.slice(mid + 1));
+    return node.index;
+}
+function pad(data, unit) {
+    const rem = data.length % unit;
+    if (rem === 0)
+        return data;
+    const out = new Uint8Array(data.length + (unit - rem));
+    out.set(data);
+    return out;
+}
+function dirEntry(e) {
+    const buf = new Uint8Array(128);
+    const view = new DataView(buf.buffer);
+    if (e === null) {
+        view.setUint32(68, NOSTREAM, true);
+        view.setUint32(72, NOSTREAM, true);
+        view.setUint32(76, NOSTREAM, true);
+        return buf;
+    }
+    const name = utf16le(e.name);
+    if (name.length + 2 > 64)
+        throw new Error(`name too long: ${e.name}`);
+    buf.set(name, 0);
+    view.setUint16(64, name.length + 2, true); // includes the terminating NUL
+    buf[66] = e.etype;
+    buf[67] = 1; // colour: black
+    view.setUint32(68, e.left, true);
+    view.setUint32(72, e.right, true);
+    view.setUint32(76, e.child, true);
+    buf.set(e.clsid, 80);
+    const start = e.start !== ENDOFCHAIN ? e.start : e.etype !== TYPE_STREAM ? 0 : ENDOFCHAIN;
+    view.setUint32(116, start, true);
+    view.setBigUint64(120, BigInt(e.size), true);
+    return buf;
+}
+/** Serialise a storage tree into a compound file. */
+function writeCfb(root, rootClsid = new Uint8Array(16)) {
+    const entries = [];
+    const rootEntry = new Entry("Root Entry", TYPE_ROOT);
+    rootEntry.clsid = rootClsid;
+    entries.push(rootEntry);
+    const flatten = (storage, parent) => {
+        const kids = [];
+        for (const [name, val] of storage.children) {
+            const e = val instanceof Storage ? new Entry(name, TYPE_STORAGE) : new Entry(name, TYPE_STREAM, val);
+            entries.push(e);
+            e.index = entries.length - 1;
+            kids.push(e);
+        }
+        kids.sort((a, b) => compareNames(a.name, b.name));
+        parent.child = buildTree(kids);
+        for (const e of kids) {
+            if (e.etype === TYPE_STORAGE)
+                flatten(storage.children.get(e.name), e);
+        }
+    };
+    rootEntry.index = 0;
+    flatten(root, rootEntry);
+    entries.forEach((e, i) => (e.index = i));
+    // mini stream: every stream below the cutoff
+    const miniParts = [];
+    const minifat = [];
+    let miniLen = 0;
+    for (const e of entries) {
+        if (e.etype === TYPE_STREAM && e.data && e.data.length > 0 && e.data.length < MINI_CUTOFF) {
+            e.size = e.data.length;
+            e.start = minifat.length;
+            const padded = pad(e.data, MINI_SECTOR);
+            const n = padded.length / MINI_SECTOR;
+            miniParts.push(padded);
+            miniLen += padded.length;
+            for (let i = 1; i < n; i++)
+                minifat.push(minifat.length + 1);
+            minifat.push(ENDOFCHAIN);
+        }
+    }
+    const miniStream = new Uint8Array(miniLen);
+    {
+        let off = 0;
+        for (const p of miniParts) {
+            miniStream.set(p, off);
+            off += p.length;
+        }
+    }
+    rootEntry.size = miniStream.length;
+    const sectors = [];
+    const fat = [];
+    const addChain = (data) => {
+        const padded = pad(data, SECTOR);
+        const n = padded.length / SECTOR;
+        if (n === 0)
+            return ENDOFCHAIN;
+        const first = sectors.length;
+        for (let i = 0; i < n; i++) {
+            sectors.push(padded.subarray(i * SECTOR, (i + 1) * SECTOR));
+            fat.push(i < n - 1 ? first + i + 1 : ENDOFCHAIN);
+        }
+        return first;
+    };
+    for (const e of entries) {
+        if (e.etype === TYPE_STREAM && e.data && e.data.length >= MINI_CUTOFF) {
+            e.size = e.data.length;
+            e.start = addChain(e.data);
+        }
+    }
+    rootEntry.start = miniStream.length ? addChain(miniStream) : ENDOFCHAIN;
+    let minifatStart = ENDOFCHAIN;
+    let minifatCount = 0;
+    if (minifat.length) {
+        const raw = pad(new Uint8Array(minifat.length * 4), SECTOR);
+        const view = new DataView(raw.buffer);
+        minifat.forEach((v, i) => view.setUint32(i * 4, v, true));
+        raw.fill(0xff, minifat.length * 4); // unused slots are FREESECT
+        minifatStart = addChain(raw);
+        minifatCount = raw.length / SECTOR;
+    }
+    // directory, padded out with valid empty entries
+    const dirEntries = entries.map((e) => dirEntry(e));
+    const slotBytes = pad(new Uint8Array(dirEntries.length * 128), SECTOR).length;
+    while (dirEntries.length * 128 < slotBytes)
+        dirEntries.push(dirEntry(null));
+    const dirRaw = new Uint8Array(dirEntries.length * 128);
+    dirEntries.forEach((d, i) => dirRaw.set(d, i * 128));
+    const dirStart = addChain(dirRaw);
+    // FAT and DIFAT sectors need FAT entries of their own, so iterate to a fixpoint
+    const nData = sectors.length;
+    let nFat = 0;
+    let nDifat = 0;
+    for (;;) {
+        const neededFat = Math.ceil((nData + nFat + nDifat) / FAT_PER_SECTOR);
+        const neededDifat = Math.ceil(Math.max(0, neededFat - 109) / DIFAT_PER_SECTOR);
+        if (neededFat === nFat && neededDifat === nDifat)
+            break;
+        nFat = neededFat;
+        nDifat = neededDifat;
+    }
+    const fatFull = [...fat];
+    for (let i = 0; i < nFat; i++)
+        fatFull.push(FATSECT);
+    for (let i = 0; i < nDifat; i++)
+        fatFull.push(DIFSECT);
+    while (fatFull.length < nFat * FAT_PER_SECTOR)
+        fatFull.push(FREESECT);
+    const fatRaw = new Uint8Array(fatFull.length * 4);
+    {
+        const view = new DataView(fatRaw.buffer);
+        fatFull.forEach((v, i) => view.setUint32(i * 4, v, true));
+    }
+    const fatSectorIds = Array.from({ length: nFat }, (_, i) => nData + i);
+    const difatSectorIds = Array.from({ length: nDifat }, (_, i) => nData + nFat + i);
+    for (let i = 0; i < nFat; i++)
+        sectors.push(fatRaw.subarray(i * SECTOR, (i + 1) * SECTOR));
+    for (let i = 0; i < nDifat; i++) {
+        const chunk = fatSectorIds.slice(109 + i * DIFAT_PER_SECTOR, 109 + (i + 1) * DIFAT_PER_SECTOR);
+        const sector = new Uint8Array(SECTOR);
+        const view = new DataView(sector.buffer);
+        for (let j = 0; j < DIFAT_PER_SECTOR; j++)
+            view.setUint32(j * 4, chunk[j] ?? FREESECT, true);
+        view.setUint32(SECTOR - 4, i + 1 < nDifat ? difatSectorIds[i + 1] : ENDOFCHAIN, true);
+        sectors.push(sector);
+    }
+    const header = new Uint8Array(SECTOR);
+    const hv = new DataView(header.buffer);
+    header.set(MAGIC, 0);
+    hv.setUint16(24, 0x003e, true); // minor version
+    hv.setUint16(26, 0x0003, true); // major version 3
+    hv.setUint16(28, 0xfffe, true); // little endian
+    hv.setUint16(30, 9, true); // 512-byte sectors
+    hv.setUint16(32, 6, true); // 64-byte mini sectors
+    hv.setUint32(40, 0, true); // directory sector count (v3: 0)
+    hv.setUint32(44, nFat, true);
+    hv.setUint32(48, dirStart, true);
+    hv.setUint32(56, MINI_CUTOFF, true);
+    hv.setUint32(60, minifatStart, true);
+    hv.setUint32(64, minifatCount, true);
+    hv.setUint32(68, nDifat ? difatSectorIds[0] : ENDOFCHAIN, true);
+    hv.setUint32(72, nDifat, true);
+    for (let i = 0; i < 109; i++)
+        hv.setUint32(76 + i * 4, fatSectorIds[i] ?? FREESECT, true);
+    const out = new Uint8Array(SECTOR + sectors.length * SECTOR);
+    out.set(header, 0);
+    sectors.forEach((s, i) => out.set(s, SECTOR + i * SECTOR));
+    return out;
+}
+/** Parse a compound file into a storage tree. */
+function readCfb(bytes) {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    for (let i = 0; i < MAGIC.length; i++) {
+        if (bytes[i] !== MAGIC[i])
+            throw new Error("not a compound file (bad magic)");
+    }
+    const sectorSize = 1 << view.getUint16(30, true);
+    const miniSectorSize = 1 << view.getUint16(32, true);
+    const nFat = view.getUint32(44, true);
+    const dirStart = view.getUint32(48, true);
+    const miniCutoff = view.getUint32(56, true);
+    const minifatStart = view.getUint32(60, true);
+    const nDifat = view.getUint32(72, true);
+    let difatStart = view.getUint32(68, true);
+    const sectorOffset = (id) => sectorSize + id * sectorSize;
+    const readSector = (id) => bytes.subarray(sectorOffset(id), sectorOffset(id) + sectorSize);
+    // the DIFAT lists the FAT sectors: 109 in the header, the rest chained
+    const fatSectorIds = [];
+    for (let i = 0; i < Math.min(nFat, 109); i++)
+        fatSectorIds.push(view.getUint32(76 + i * 4, true));
+    for (let n = 0; n < nDifat && difatStart < FATSECT; n++) {
+        const sec = readSector(difatStart);
+        const sv = new DataView(sec.buffer, sec.byteOffset, sec.byteLength);
+        for (let i = 0; i < sectorSize / 4 - 1; i++) {
+            const id = sv.getUint32(i * 4, true);
+            if (id < FATSECT)
+                fatSectorIds.push(id);
+        }
+        difatStart = sv.getUint32(sectorSize - 4, true);
+    }
+    const fat = [];
+    for (const id of fatSectorIds) {
+        const sec = readSector(id);
+        const sv = new DataView(sec.buffer, sec.byteOffset, sec.byteLength);
+        for (let i = 0; i < sectorSize / 4; i++)
+            fat.push(sv.getUint32(i * 4, true));
+    }
+    const chain = (start) => {
+        const out = [];
+        let s = start;
+        const seen = new Set();
+        while (s < FATSECT && !seen.has(s)) {
+            seen.add(s);
+            out.push(s);
+            s = fat[s] ?? ENDOFCHAIN;
+        }
+        return out;
+    };
+    const readChain = (start, size) => {
+        const ids = chain(start);
+        const out = new Uint8Array(ids.length * sectorSize);
+        ids.forEach((id, i) => out.set(readSector(id), i * sectorSize));
+        return size === undefined ? out : out.subarray(0, size);
+    };
+    const dirData = readChain(dirStart);
+    const nEntries = Math.floor(dirData.length / 128);
+    const raw = [];
+    for (let i = 0; i < nEntries; i++) {
+        const e = dirData.subarray(i * 128, (i + 1) * 128);
+        const ev = new DataView(e.buffer, e.byteOffset, e.byteLength);
+        const nameLen = ev.getUint16(64, true);
+        raw.push({
+            name: nameLen > 2 ? fromUtf16le(e.subarray(0, nameLen - 2)) : "",
+            etype: e[66],
+            child: ev.getUint32(76, true),
+            left: ev.getUint32(68, true),
+            right: ev.getUint32(72, true),
+            start: ev.getUint32(116, true),
+            size: Number(ev.getBigUint64(120, true)),
+        });
+    }
+    const rootRaw = raw[0];
+    if (!rootRaw)
+        throw new Error("compound file has no root entry");
+    const miniStream = rootRaw.start < FATSECT ? readChain(rootRaw.start, rootRaw.size) : new Uint8Array(0);
+    const minifat = [];
+    if (minifatStart < FATSECT) {
+        const mf = readChain(minifatStart);
+        const mv = new DataView(mf.buffer, mf.byteOffset, mf.byteLength);
+        for (let i = 0; i < mf.length / 4; i++)
+            minifat.push(mv.getUint32(i * 4, true));
+    }
+    const readMini = (start, size) => {
+        const out = new Uint8Array(size);
+        let s = start;
+        let off = 0;
+        const seen = new Set();
+        while (s < FATSECT && off < size && !seen.has(s)) {
+            seen.add(s);
+            const take = Math.min(miniSectorSize, size - off);
+            out.set(miniStream.subarray(s * miniSectorSize, s * miniSectorSize + take), off);
+            off += take;
+            s = minifat[s] ?? ENDOFCHAIN;
+        }
+        return out;
+    };
+    const root = new Storage();
+    const walk = (index, into) => {
+        if (index === NOSTREAM || index >= raw.length)
+            return;
+        const e = raw[index];
+        walk(e.left, into);
+        if (e.etype === TYPE_STORAGE) {
+            walk(e.child, into.addStorage(e.name));
+        }
+        else if (e.etype === TYPE_STREAM) {
+            const data = e.size === 0
+                ? new Uint8Array(0)
+                : e.size < miniCutoff
+                    ? readMini(e.start, e.size)
+                    : readChain(e.start, e.size);
+            into.addStream(e.name, data);
+        }
+        walk(e.right, into);
+    };
+    walk(rootRaw.child, root);
+    sortChildren(root);
+    return root;
+}
+/**
+ * Order every storage's children by name.
+ *
+ * The directory tree's shape is not semantic — two readers can walk the same
+ * file into differently ordered trees — but the writer emits entries in
+ * insertion order, so the order decides the output bytes. Canonicalising here
+ * keeps this implementation and the Python one producing identical files from
+ * identical input, which is what the parity tests check.
+ */
+function sortChildren(node) {
+    const sorted = [...node.children.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+    node.children.clear();
+    for (const [name, val] of sorted) {
+        node.children.set(name, val);
+        if (val instanceof Storage)
+            sortChildren(val);
+    }
+}
+
+
+return {FREESECT,ENDOFCHAIN,FATSECT,DIFSECT,NOSTREAM,SECTOR,MINI_SECTOR,MINI_CUTOFF,TYPE_STORAGE,TYPE_STREAM,TYPE_ROOT,Storage,compareNames,writeCfb,readCfb};})();
+const blocks=(()=>{
+/**
+ * The block structures inside an MPP14 file: Props, field maps, fixed records
+ * and their meta bitmaps, var blocks, OLE property sets, calendar data.
+ *
+ * Layouts derived from the public behaviour of the LGPL MPXJ reader and from
+ * diffing files saved by Microsoft Project; a port of the Python `blocks.py`,
+ * kept structurally identical so the two produce the same bytes.
+ */
+const MAGIC = 0xfadfadba;
+/** 1983-12-31, the epoch every timestamp in the format counts from. */
+const EPOCH_MS = Date.UTC(1983, 11, 31);
+const DAY_MS = 86_400_000;
+const PROPS_TASK_FIELD_MAP = 131092;
+const PROPS_RESOURCE_FIELD_MAP = 131093;
+const PROPS_RELATION_FIELD_MAP = 131094;
+const PROPS_ASSIGNMENT_FIELD_MAP = 131095;
+const PROPS_PROJECT_START_DATE = 37748738;
+const PROPS_PROJECT_FINISH_DATE = 37748739; // 0x2400003
+const PROPS_TITLE = 37748744;
+const PROPS_DEFAULT_CALENDAR_NAME = 37748750; // UTF-16 name + 4 NUL bytes
+const PROPS_CURRENCY_SYMBOL = 37748752; // 0x2400010
+const PROPS_STATUS_DATE = 37748805; // 0x2400045; 0xFFFFFFFF = NA
+const PROPS_CURRENCY_CODE = 37753787; // 0x24013BB, e.g. "USD"
+/** 0x24000AE: 2010-era only; stale values make Project renumber task uids. */
+const PROPS_LEGACY_NEXT_UIDS = 37748910;
+/** 0x800001: base calendars carrying custom data. */
+const PROPS_EDITED_BASE_CALENDARS = 8388609;
+/**
+ * Var2Data byte length per storage — Project truncates its var-data read at
+ * the declared length, so a stale value silently hides entries.
+ */
+const PROPS_VAR2DATA_SIZE = {
+    TBkndTask: 65537,
+    TBkndRsc: 65538,
+    TBkndCal: 65539,
+    TBkndAssn: 65540,
+};
+/** Record counts: Project sizes its tables from these and drops the rest. */
+const PROPS_TASK_RECORD_COUNT = 16777217; // 0x1000001, includes stubs + the uid-0 summary
+const PROPS_RESOURCE_RECORD_COUNT = 16777218;
+const PROPS_ASSN_RECORD_COUNT = 16777220;
+const PROPS_REL_RECORD_COUNT = 16777221;
+const view = (b) => new DataView(b.buffer, b.byteOffset, b.byteLength);
+function concat(parts) {
+    let n = 0;
+    for (const p of parts)
+        n += p.length;
+    const out = new Uint8Array(n);
+    let off = 0;
+    for (const p of parts) {
+        out.set(p, off);
+        off += p.length;
+    }
+    return out;
+}
+// ------------------------------------------------------------------ Props --
+/** key -> type code (the third dword of each entry; 0/2/4/9 observed). */
+const propsTypes = new Map();
+function parseProps(data) {
+    const dv = view(data);
+    const header = data.subarray(0, 16);
+    const count = dv.getUint16(12, true);
+    const values = new Map();
+    const order = [];
+    let pos = 16;
+    for (let i = 0; i < count; i++) {
+        if (data.length - pos < 12)
+            break;
+        const size = dv.getUint32(pos, true);
+        const key = dv.getUint32(pos + 4, true);
+        const ptype = dv.getUint32(pos + 8, true);
+        pos += 12;
+        values.set(key, data.subarray(pos, pos + size));
+        propsTypes.set(key, ptype);
+        order.push(key);
+        pos += size + (size & 1); // 2-byte alignment
+    }
+    return { header, values, order };
+}
+function buildProps(header, values, order) {
+    const hdr = new Uint8Array(header);
+    const parts = [];
+    for (const key of order) {
+        const val = values.get(key);
+        if (!val)
+            throw new Error(`build_props: no value for key ${key}`);
+        const head = new Uint8Array(12);
+        const hv = view(head);
+        hv.setUint32(0, val.length, true);
+        hv.setUint32(4, key, true);
+        hv.setUint32(8, propsTypes.get(key) ?? 0, true);
+        parts.push(head, val);
+        if (val.length & 1)
+            parts.push(new Uint8Array(1));
+    }
+    const body = concat(parts);
+    const hv = view(hdr);
+    hv.setUint16(12, order.length, true);
+    const total = hdr.length + body.length;
+    hv.setUint32(0, total - 4, true); // header dwords 0,1 = stream size - 4
+    hv.setUint32(4, total - 4, true);
+    return concat([hdr, body]);
+}
+function parseFieldMap(data) {
+    const dv = view(data);
+    const items = [];
+    let last = 0;
+    let block = 0;
+    for (let i = 0; i + 28 <= data.length; i += 28) {
+        const mask = dv.getUint32(i, true);
+        const offset = dv.getUint16(i + 4, true);
+        const varKey = data[i + 6];
+        const typeValue = dv.getUint32(i + 12, true);
+        const category = dv.getUint16(i + 20, true);
+        const meta = category === 0x0b || category === 0x64;
+        if (!meta && offset !== 65535) {
+            if (offset < last)
+                block += 1;
+            last = offset;
+        }
+        items.push({
+            typeValue,
+            fieldId: typeValue & 0xffff,
+            block,
+            offset,
+            varKey,
+            category,
+            mask,
+            inFixed: !meta && offset !== 65535,
+            inMeta: meta,
+        });
+    }
+    return items;
+}
+function parseFixedMeta(data, itemSize) {
+    const dv = view(data);
+    const magic = dv.getUint32(0, true);
+    if (magic !== MAGIC)
+        throw new Error(`bad FixedMeta magic 0x${magic.toString(16)}`);
+    const count = dv.getUint32(8, true);
+    const n = Math.floor((data.length - 16) / itemSize);
+    const items = [];
+    for (let i = 0; i < n; i++)
+        items.push(data.subarray(16 + i * itemSize, 16 + (i + 1) * itemSize));
+    return { header: data.subarray(0, 16), count, items };
+}
+/**
+ * parseFixedMeta with the item size derived from the header count, so files of
+ * any Project vintage parse: M365 uses 96/51/10-byte Fixed2Meta items where
+ * 2010-era files use 92/50/9.
+ */
+function parseFixedMetaAuto(data, defaultSize) {
+    const count = view(data).getUint32(8, true);
+    let size = defaultSize;
+    if (count && (data.length - 16) % count === 0)
+        size = (data.length - 16) / count;
+    return parseFixedMeta(data, size);
+}
+function buildFixedMeta(header, items, dataLen) {
+    const hdr = new Uint8Array(header);
+    const hv = view(hdr);
+    hv.setUint32(8, items.length, true);
+    if (dataLen !== undefined)
+        hv.setUint32(12, dataLen, true); // dword 3 = FixedData byte length
+    return concat([hdr, ...items]);
+}
+function splitFixedData(data, metaItems) {
+    const out = [];
+    for (let i = 0; i < metaItems.length; i++) {
+        const off = view(metaItems[i]).getUint32(4, true);
+        const next = i + 1 < metaItems.length ? view(metaItems[i + 1]).getUint32(4, true) : data.length;
+        out.push(data.subarray(off, next));
+    }
+    return out;
+}
+// -------------------------------------------------------- meta bitmaps ----
+// A FixedMeta / Fixed2Meta item is: uint32 flags, uint32 offset-in-FixedData,
+// then a bitmap with one bit per field-map entry (little-endian bit order).
+// FixedMeta carries entries 0..(item_size-8)*8-1; Fixed2Meta continues from
+// there. Boolean fields store their value in their bit; for other fields the
+// bit marks the field as populated.
+function metaBit(meta, meta2, entryIndex) {
+    const nbits0 = (meta.length - 8) * 8;
+    const useFirst = entryIndex < nbits0;
+    const buf = useFirst ? meta : meta2;
+    const i = useFirst ? entryIndex : entryIndex - nbits0;
+    const byte = 8 + Math.floor(i / 8);
+    if (byte >= buf.length)
+        return null;
+    return (buf[byte] >> i % 8) & 1;
+}
+function setMetaBit(meta, meta2, entryIndex, value) {
+    const nbits0 = (meta.length - 8) * 8;
+    const useFirst = entryIndex < nbits0;
+    const buf = useFirst ? meta : meta2;
+    const i = useFirst ? entryIndex : entryIndex - nbits0;
+    const byte = 8 + Math.floor(i / 8);
+    if (byte >= buf.length)
+        return;
+    if (value)
+        buf[byte] |= 1 << i % 8;
+    else
+        buf[byte] &= ~(1 << i % 8) & 0xff;
+}
+/** VarMeta12: a 24-byte header then 12-byte entries (uid, offset, type, unk). */
+function parseVarMeta(data) {
+    const dv = view(data);
+    const count = dv.getUint32(8, true);
+    const table = new Map();
+    const entries = [];
+    let pos = 24;
+    for (let i = 0; i < count; i++) {
+        if (data.length - pos < 12)
+            break;
+        const uid = dv.getUint32(pos, true);
+        const offset = dv.getUint32(pos + 4, true);
+        const type = dv.getUint16(pos + 8, true);
+        const unk = dv.getUint16(pos + 10, true);
+        pos += 12;
+        let byType = table.get(uid);
+        if (!byType) {
+            byType = new Map();
+            table.set(uid, byType);
+        }
+        byType.set(type, offset);
+        entries.push({ uid, offset, type, unk });
+    }
+    return { header: data.subarray(0, 24), table, entries };
+}
+function readVar(data, offset) {
+    const size = view(data).getUint32(offset, true);
+    return data.subarray(offset + 4, offset + 4 + size);
+}
+/** Native field-class prefixes, the high word of a var entry's field id. */
+const TASK_FIELD_HI = 0x0b40;
+const RESOURCE_FIELD_HI = 0x0c40;
+const ASSIGNMENT_FIELD_HI = 0x0f40;
+/** Entries must end up ordered by (uid, fieldId), which this does for you. */
+function buildVarBlocks(header, values, fieldHi = TASK_FIELD_HI) {
+    const meta = new Uint8Array(header);
+    const sorted = [...values].sort((a, b) => a.uid - b.uid || a.type - b.type);
+    const varParts = [];
+    const entryParts = [];
+    let varLen = 0;
+    for (const { uid, type, payload } of sorted) {
+        const entry = new Uint8Array(12);
+        const ev = view(entry);
+        ev.setUint32(0, uid, true);
+        ev.setUint32(4, varLen, true);
+        ev.setUint16(8, type, true);
+        ev.setUint16(10, fieldHi, true);
+        entryParts.push(entry);
+        const chunk = new Uint8Array(4 + payload.length);
+        view(chunk).setUint32(0, payload.length, true);
+        chunk.set(payload, 4);
+        varParts.push(chunk);
+        varLen += chunk.length;
+    }
+    const mv = view(meta);
+    mv.setUint32(8, values.length, true);
+    mv.setUint32(20, varLen, true);
+    return { meta: concat([meta, ...entryParts]), data: concat(varParts) };
+}
+// --------------------------------------- OLE property sets (MS-OLEPS) -----
+const VT_LPSTR = 30;
+/** cp1252 differs from Latin-1 only in 0x80-0x9F; JS has no codec for it. */
+const CP1252_HIGH = [
+    0x20ac, 0x81, 0x201a, 0x192, 0x201e, 0x2026, 0x2020, 0x2021, 0x2c6, 0x2030, 0x160, 0x2039, 0x152,
+    0x8d, 0x17d, 0x8f, 0x90, 0x2018, 0x2019, 0x201c, 0x201d, 0x2022, 0x2013, 0x2014, 0x2dc, 0x2122,
+    0x161, 0x203a, 0x153, 0x9d, 0x17e, 0x178,
+];
+function encodeCp1252(s, replacement = 0x3f) {
+    const out = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) {
+        const cp = s.charCodeAt(i);
+        if (cp < 0x80 || (cp >= 0xa0 && cp <= 0xff)) {
+            out[i] = cp;
+            continue;
+        }
+        const high = CP1252_HIGH.indexOf(cp);
+        out[i] = high >= 0 ? 0x80 + high : replacement;
+    }
+    return out;
+}
+/**
+ * Replace or add VT_LPSTR properties in one section of an OLE property set
+ * stream (SummaryInformation / DocumentSummaryInformation), keeping every
+ * other property byte for byte.
+ */
+function updatePropertySetStrings(data, updates, section = 0) {
+    const dv = view(data);
+    const nsec = dv.getUint32(24, true);
+    const header = data.subarray(0, 28);
+    const secs = [];
+    for (let s = 0; s < nsec; s++) {
+        const fmtid = data.subarray(28 + s * 20, 44 + s * 20);
+        const off = dv.getUint32(44 + s * 20, true);
+        const size = dv.getUint32(off, true);
+        const cnt = dv.getUint32(off + 4, true);
+        const entries = [];
+        for (let i = 0; i < cnt; i++) {
+            entries.push([dv.getUint32(off + 8 + i * 8, true), dv.getUint32(off + 12 + i * 8, true)]);
+        }
+        const bounds = [...entries.map((e) => e[1]), size].sort((a, b) => a - b);
+        const raw = new Map();
+        const order = [];
+        for (const [pid, poff] of entries) {
+            const next = bounds.find((b) => b > poff) ?? size;
+            raw.set(pid, data.subarray(off + poff, off + next));
+            order.push(pid);
+        }
+        secs.push({ fmtid, order, raw });
+    }
+    const target = secs[section];
+    if (!target)
+        throw new Error(`property set has no section ${section}`);
+    for (const [pid, val] of updates) {
+        const text = encodeCp1252(val);
+        const body = new Uint8Array(8 + text.length + 1);
+        const bv = view(body);
+        bv.setUint32(0, VT_LPSTR, true);
+        bv.setUint32(4, text.length + 1, true);
+        body.set(text, 8);
+        const padded = new Uint8Array(body.length + ((-body.length % 4) + 4) % 4);
+        padded.set(body);
+        target.raw.set(pid, padded);
+        if (!target.order.includes(pid))
+            target.order.push(pid);
+    }
+    const outSecs = [];
+    for (const { fmtid, order, raw } of secs) {
+        const base = 8 + order.length * 8;
+        const bodyParts = [];
+        const entries = [];
+        let bodyLen = 0;
+        for (const pid of order) {
+            const v = raw.get(pid);
+            const padded = new Uint8Array(v.length + ((-v.length % 4) + 4) % 4);
+            padded.set(v);
+            entries.push([pid, base + bodyLen]);
+            bodyParts.push(padded);
+            bodyLen += padded.length;
+        }
+        const head = new Uint8Array(8 + entries.length * 8);
+        const hv = view(head);
+        hv.setUint32(0, base + bodyLen, true);
+        hv.setUint32(4, order.length, true);
+        entries.forEach(([pid, poff], i) => {
+            hv.setUint32(8 + i * 8, pid, true);
+            hv.setUint32(12 + i * 8, poff, true);
+        });
+        outSecs.push([fmtid, concat([head, ...bodyParts])]);
+    }
+    const dirParts = [];
+    let pos = 28 + outSecs.length * 20;
+    for (const [fmtid, sec] of outSecs) {
+        const entry = new Uint8Array(20);
+        entry.set(fmtid, 0);
+        view(entry).setUint32(16, pos, true);
+        dirParts.push(entry);
+        pos += sec.length;
+    }
+    return concat([header, ...dirParts, ...outSecs.map(([, sec]) => sec)]);
+}
+// ---------------------------------------------------------- calendar -----
+const CAL_DAY_NONWORKING = 0;
+const CAL_DAY_DEFAULT = 1;
+const CAL_DAY_WORKING = 2;
+/**
+ * A calendar definition blob (var-data key 8 on a TBkndCal record), in the
+ * dialect Project M365 writes — an earlier form using day type 2 for working
+ * days is readable by MPXJ but ignored by Project.
+ *
+ * days: 7 (type, ranges) entries, **Sunday first**; ranges are
+ * (startMinute, endMinute) from midnight, at most 5 a day.
+ */
+function buildCalendarData(days, exceptions = [], firstId=1) {
+    if (days.length !== 7)
+        throw new Error("days must have exactly 7 entries, Sunday first");
+    const parts = [];
+    for (const [dtype, ranges] of days) {
+        const b = new Uint8Array(60);
+        const bv = view(b);
+        bv.setUint16(0, dtype === CAL_DAY_DEFAULT ? 1 : 0, true);
+        if (dtype === CAL_DAY_WORKING) {
+            const use = ranges.slice(0, 5);
+            bv.setUint16(2, use.length, true);
+            bv.setUint32(4, use.reduce((t, [s, e]) => t + (e - s), 0) * 10, true);
+            let cumulative = 0;
+            use.forEach(([start, end], i) => {
+                bv.setUint16(8 + 2 * i, start * 10, true);
+                bv.setUint32(20 + 4 * i, (end - start) * 10, true);
+                cumulative += (end - start) * 10;
+                bv.setUint32(40 + 4 * i, cumulative, true);
+            });
+        }
+        parts.push(b);
+    }
+    if (exceptions.length) {
+        const count = new Uint8Array(4);
+        view(count).setUint32(0, exceptions.length, true);
+        parts.push(count);
+        exceptions.forEach(([from, to, name, shifts=[]], i) => {
+            const rec = new Uint8Array(92);
+            const rv = view(rec);
+            const d1 = Math.round((from.getTime() - EPOCH_MS) / DAY_MS);
+            const d2 = Math.round((to.getTime() - EPOCH_MS) / DAY_MS);
+            rv.setUint16(0, d1, true);
+            rv.setUint16(2, d2, true);
+            rv.setUint16(4, d2 - d1 + 1, true);
+            rv.setUint16(14,shifts.length,true);
+            let total=0;
+            shifts.forEach(([a,b],j)=>{
+                rv.setUint16(20+j*2,a*10,true);
+                rv.setUint32(32+j*4,(b-a)*10,true);
+                total+=(b-a)*10;rv.setUint32(52+j*4,total,true);
+            });
+            rv.setUint32(16,total,true);
+            
+            rv.setUint32(72, 1, true);
+            rv.setUint32(80, firstId+i, true);
+            rv.setUint32(84, 0, true);
+            const nb = encodeUtf16le(name + "\0");
+            rv.setUint32(88, nb.length, true);
+            parts.push(rec, nb, new Uint8Array(((-nb.length % 4) + 4) % 4));
+            if (i === exceptions.length - 1)
+                parts.push(new Uint8Array(4)); // closes the blob
+        });
+    }
+    return concat(parts);
+}
+// -------------------------------------------------------- primitives -----
+function decodeTimestamp(b, offset) {
+    const dv = view(b);
+    let time = dv.getUint16(offset, true);
+    const days = dv.getUint16(offset + 2, true);
+    if (days <= 1 || days === 65535)
+        return null;
+    if (time === 65535)
+        time = 0;
+    return new Date(EPOCH_MS + days * DAY_MS + time * 6000);
+}
+function encodeTimestamp(dt) {
+    const out = new Uint8Array(4);
+    if (dt === null)
+        return out.fill(0xff);
+    const delta = dt.getTime() - EPOCH_MS;
+    const days = Math.floor(delta / DAY_MS);
+    const tenths = Math.floor((delta - days * DAY_MS) / 6000);
+    const ov = view(out);
+    ov.setUint16(0, tenths, true);
+    ov.setUint16(2, days, true);
+    return out;
+}
+function encodeUtf16le(s) {
+    const out = new Uint8Array(s.length * 2);
+    const dv = view(out);
+    for (let i = 0; i < s.length; i++)
+        dv.setUint16(i * 2, s.charCodeAt(i), true);
+    return out;
+}
+/** A Project string: UTF-16LE with a two-byte terminator. */
+function encodeUnicode(s) {
+    return concat([encodeUtf16le(s), new Uint8Array(2)]);
+}
+function decodeUnicode(b) {
+    const dv = view(b);
+    let s = "";
+    for (let i = 0; i + 1 < b.length; i += 2) {
+        const code = dv.getUint16(i, true);
+        if (code === 0)
+            break;
+        s += String.fromCharCode(code);
+    }
+    return s;
+}
+/** MS Project duration unit codes -> [label, tenths-of-a-minute divisor]. */
+const DURATION_UNITS = {
+    3: ["m", 10],
+    5: ["h", 600],
+    7: ["d", 4800],
+    9: ["w", 24000],
+    11: ["mo", 96000],
+};
+
+
+return {MAGIC,EPOCH_MS,PROPS_TASK_FIELD_MAP,PROPS_RESOURCE_FIELD_MAP,PROPS_RELATION_FIELD_MAP,PROPS_ASSIGNMENT_FIELD_MAP,PROPS_PROJECT_START_DATE,PROPS_PROJECT_FINISH_DATE,PROPS_TITLE,PROPS_DEFAULT_CALENDAR_NAME,PROPS_CURRENCY_SYMBOL,PROPS_STATUS_DATE,PROPS_CURRENCY_CODE,PROPS_LEGACY_NEXT_UIDS,PROPS_EDITED_BASE_CALENDARS,PROPS_VAR2DATA_SIZE,PROPS_TASK_RECORD_COUNT,PROPS_RESOURCE_RECORD_COUNT,PROPS_ASSN_RECORD_COUNT,PROPS_REL_RECORD_COUNT,propsTypes,parseProps,buildProps,parseFieldMap,parseFixedMeta,parseFixedMetaAuto,buildFixedMeta,splitFixedData,metaBit,setMetaBit,parseVarMeta,readVar,TASK_FIELD_HI,RESOURCE_FIELD_HI,ASSIGNMENT_FIELD_HI,buildVarBlocks,VT_LPSTR,encodeCp1252,updatePropertySetStrings,CAL_DAY_NONWORKING,CAL_DAY_DEFAULT,CAL_DAY_WORKING,buildCalendarData,decodeTimestamp,encodeTimestamp,encodeUtf16le,encodeUnicode,decodeUnicode,DURATION_UNITS};})();
+const model=(()=>{
+/**
+ * The project model, the native field tables, and the scheduling arithmetic
+ * the writer needs — a port of the front half of `writer.py`.
+ *
+ * Dates are plain `Date` values read in **UTC**: the format stores wall-clock
+ * times with no zone, so `Date.UTC(2027, 2, 1, 8)` means 08:00 in the plan.
+ */
+const PRJ = "   114";
+const TASK_META_SIZE = 47;
+const TASK_META2_SIZE = 92;
+const REL_META_SIZE = 10;
+const REL_META2_SIZE = 9;
+const RSC_META_SIZE = 37;
+const ASSN_META_SIZE = 34;
+const CAL_META_SIZE = 10;
+const TENTHS_PER_DAY = 4800; // 8h * 60m * 10
+const PROJECT_CLSID = Uint8Array.from([
+    0x3a, 0x8f, 0xb7, 0x74, 0xc8, 0xc8, 0xd1, 0x11, 0xbe, 0x11, 0x00, 0xc0, 0x4f, 0xb6, 0xfa, 0xf1,
+]);
+const NATIVE = {
+    UNIQUE_ID: 86, ID: 23, NAME: 14, START: 35, FINISH: 36, DURATION: 29,
+    REMAINING_DURATION: 31, OUTLINE_LEVEL: 249, PARENT_UID: 160, EARLY_START: 37,
+    EARLY_FINISH: 38, LATE_START: 39, LATE_FINISH: 40, CREATED: 93, GUID: 1143,
+    MILESTONE: 24, SUMMARY: 92, ESTIMATED: 396, ACTUAL_DURATION_UNITS: 181,
+    TASK_MODE: 1280, WORK: 0, REMAINING_WORK: 4, CALENDAR_UNIQUE_ID: 401,
+    MANUAL_START: 1283, MANUAL_FINISH: 1284, MANUAL_DURATION: 1288,
+    MANUAL_DURATION_UNITS: 1289,
+    MANUALLY_SCHEDULED: 1408, // the flag M365 reads; 1280 stays set either way
+    NOTES: 15, WBS: 16, CONSTRAINT_TYPE: 17, CONSTRAINT_DATE: 18, DEADLINE: 437,
+    PERCENT_COMPLETE: 32, PERCENT_WORK_COMPLETE: 33, ACTUAL_START: 41,
+    ACTUAL_FINISH: 42, ACTUAL_DURATION: 28, ACTUAL_WORK: 2, STOP: 100,
+    RESUME: 99, PRIORITY: 25, TYPE: 128, EFFORT_DRIVEN: 132,
+    SUMMARY_PROGRESS: 387, SUMMARY_PROGRESS_PRIOR: 1255,
+};
+/** Custom field ids, index 0 = Text1 / Number1 / Date1 / Flag1. */
+const TEXT_IDS = [51, 54, 57, 60, 63, 66, 67, 68, 69, 70, 317, 318, 319, 320, 321,
+    322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336];
+const NUMBER_IDS = [87, 88, 89, 90, 91, 302, 303, 304, 305, 306, 307, 308, 309, 310,
+    311, 312, 313, 314, 315, 316];
+const DATE_IDS = [265, 266, 267, 268, 269, 270, 271, 272, 273, 274];
+const FLAG_IDS = [72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 292, 293, 294, 295, 296,
+    297, 298, 299, 300, 301];
+const CONSTRAINT_TYPES = {
+    ASAP: 0, ALAP: 1, MSO: 2, MFO: 3, SNET: 4, SNLT: 5, FNET: 6, FNLT: 7,
+};
+const TASK_TYPES = {
+    fixed_units: 0, fixed_duration: 1, fixed_work: 2,
+};
+const CAL_NAME_VAR = 1;
+const CAL_DATA_VAR = 8;
+const RSC_NATIVE = {
+    UNIQUE_ID: 27, ID: 0, NAME: 1, INITIALS: 2, EMAIL_ADDRESS: 35, MAX_UNITS: 4,
+    CALENDAR_UID: 56, GUID: 728, CALENDAR_GUID: 729, POSITION: 730,
+};
+const ASSN_NATIVE = {
+    UNIQUE_ID: 0, TASK_UNIQUE_ID: 1, RESOURCE_UNIQUE_ID: 2, START: 20, FINISH: 21,
+    RESUME: 24, STOP: 264, UNITS: 7, WORK: 8, ACTUAL_WORK: 10, REGULAR_WORK: 11,
+    REMAINING_WORK: 12, GUID: 636, TASK_GUID: 637, RESOURCE_GUID: 638, CREATED: 634,
+    PLANNED_WORK_DATA: 49, ACTUAL_WORK_DATA: 50,
+};
+const REL_TYPES = { FF: 0, FS: 1, SF: 2, SS: 3 };
+/**
+ * Baseline field ids, slot 0 (the unnumbered Baseline) then Baseline1-10.
+ *
+ * Baselines live in **var data**, not the fixed record fields, which stay
+ * empty in files Project writes. The task stride is irregular — slot 6 jumps
+ * from 526 to 544 — so the ids are tabulated rather than computed.
+ */
+const TASK_BASELINE_IDS = [
+    { start: 43, finish: 44, duration: 27, units: 179, work: 1, cost: 6 },
+    { start: 482, finish: 483, duration: 487, units: 488, work: 485, cost: 484 },
+    { start: 493, finish: 494, duration: 498, units: 499, work: 496, cost: 495 },
+    { start: 504, finish: 505, duration: 509, units: 510, work: 507, cost: 506 },
+    { start: 515, finish: 516, duration: 520, units: 521, work: 518, cost: 517 },
+    { start: 526, finish: 527, duration: 531, units: 532, work: 529, cost: 528 },
+    { start: 544, finish: 545, duration: 549, units: 550, work: 547, cost: 546 },
+    { start: 555, finish: 556, duration: 560, units: 561, work: 558, cost: 557 },
+    { start: 566, finish: 567, duration: 571, units: 572, work: 569, cost: 568 },
+    { start: 577, finish: 578, duration: 582, units: 583, work: 580, cost: 579 },
+    { start: 588, finish: 589, duration: 593, units: 594, work: 591, cost: 590 },
+];
+/** Assignments record the same snapshot without a duration; stride 9. */
+const ASSN_BASELINE_IDS = [
+    { start: 146, finish: 147, work: 16, cost: 32 },
+    { start: 295, finish: 296, work: 289, cost: 290 },
+    { start: 304, finish: 305, work: 298, cost: 299 },
+    { start: 313, finish: 314, work: 307, cost: 308 },
+    { start: 322, finish: 323, work: 316, cost: 317 },
+    { start: 331, finish: 332, work: 325, cost: 326 },
+    { start: 340, finish: 341, work: 334, cost: 335 },
+    { start: 349, finish: 350, work: 343, cost: 344 },
+    { start: 358, finish: 359, work: 352, cost: 353 },
+    { start: 367, finish: 368, work: 361, cost: 362 },
+    { start: 376, finish: 377, work: 370, cost: 371 },
+];
+/**
+ * Resources carry baseline work and cost only — Project writes no baseline
+ * start or finish for a resource. Slot 0 is 15/17; the numbered slots step by
+ * 10, a stride the field map shows through its own gaps (344-349, 354-359).
+ */
+const RSC_BASELINE_IDS = [
+    { work: 15, cost: 17 },
+    ...Array.from({ length: 10 }, (_, n) => ({ work: 342 + 10 * n, cost: 343 + 10 * n })),
+];
+/**
+ * Deliverable dates and budget work/cost: Project writes them alongside every
+ * baseline, always unset — NA dates and its own "no value" double. Only slots
+ * 0 and 1 are evidenced by a Project-written file and these are placeholders
+ * either way, so the tables stop where the evidence does.
+ */
+const TASK_BASELINE_EXTRAS = [
+    { deliverableStart: 1174, deliverableFinish: 1175, budgetWork: 1176, budgetCost: 1177 },
+    { deliverableStart: 1180, deliverableFinish: 1181, budgetWork: 1182, budgetCost: 1183 },
+];
+const RSC_BASELINE_BUDGET = [{ work: 756, cost: 757 }, { work: 760, cost: 761 }];
+const ASSN_BASELINE_BUDGET = [{ work: 673, cost: 674 }, { work: 677, cost: 678 }];
+const BASELINE_UNSET_DOUBLE = Uint8Array.from("8dedb5a0f7c6b0be".match(/../g).map((h) => parseInt(h, 16)));
+/**
+ * Timephased baseline blobs (work, cost), removed when a baseline is cleared.
+ * We do not write them, matching the Python implementation: Project resaved a
+ * file that had none and did not add them, and the baseline columns, the "last
+ * saved on" menu entry and the variance columns are all correct without them.
+ * They carry the *spread* of baseline work over time, which only the usage
+ * views show.
+ */
+const TASK_BASELINE_TIMEPHASED = [173, 174];
+const RSC_BASELINE_TIMEPHASED = [68, 69];
+const ASSN_BASELINE_TIMEPHASED = [52, 53];
+/** When the baseline was set; NA when cleared. */
+const PROPS_BASELINE_SAVED = 37753749; // 0x2401395
+/** An assignment row for a task with nobody assigned. */
+const NULL_RESOURCE_UID = -65535;
+const NULL_RESOURCE_GUID = Uint8Array.from("788bcba08c2a6d4300000000000000ff".match(/../g).map((h) => parseInt(h, 16)));
+/** 16 zero bytes each; 667 only on the placeholder rows. */
+const ASSN_VAR_EMPTY = [665, 667];
+const PCT_SCALE = 10000.0; // 10000.0 = 100%
+const WORK_SCALE = 100.0; // work doubles are minutes*1000 = duration tenths * 100
+const UNITS_CODES = { m: 3, h: 5, d: 7, w: 9, mo: 11 };
+const SUMMARY_UNITS = 0x15; // the units word Project writes on summary rows
+const ESTIMATED_FLAG = 0x20; // OR'ed into the units word; shows as "3 days?"
+/** The Standard calendar: Mon-Fri, 08:00-12:00 and 13:00-17:00. */
+const WORK_WINDOWS = [[8 * 60, 12 * 60], [13 * 60, 17 * 60]];
+const DAY_MS = 86_400_000;
+/** A schedule Microsoft Project accepts but will not reproduce as written. */
+class ScheduleWarning extends Error {
+    constructor(message) {
+        super(message);
+        this.name = "ScheduleWarning";
+    }
+}
+const dayKey = (d) => d.toISOString().slice(0, 10);
+/** JS getUTCDay is Sunday-based; the model counts weekdays from Monday. */
+const weekdayOf = (d) => (d.getUTCDay() + 6) % 7;
+const minutesOf = (d) => d.getUTCHours() * 60 + d.getUTCMinutes();
+const atMinutes = (d, minutes) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), Math.floor(minutes / 60), minutes % 60));
+function workPattern(cal) {
+    const windows = new Map();
+    for (let wd = 0; wd < 5; wd++)
+        windows.set(wd, WORK_WINDOWS.map((w) => [...w]));
+    const nonworking = new Set();
+    if (cal) {
+        for (const [wdStr, val] of Object.entries(cal.week ?? {})) {
+            const wd = Number(wdStr);
+            if (val === null)
+                windows.delete(wd);
+            else
+                windows.set(wd, val.map((w) => [...w]));
+        }
+        for (const ex of cal.exceptions ?? []) {
+            let d = new Date(ex.start.getTime());
+            const end = ex.finish ?? ex.start;
+            while (d.getTime() <= end.getTime()) {
+                nonworking.add(dayKey(d));
+                d = new Date(d.getTime() + DAY_MS);
+            }
+        }
+    }
+    return { windows, nonworking };
+}
+const DEFAULT_PATTERN = () => workPattern(null);
+/** Working time between two datetimes, in tenths of a minute. */
+function workingTenths(start, finish, pattern) {
+    const { windows, nonworking } = pattern ?? DEFAULT_PATTERN();
+    if (finish.getTime() <= start.getTime())
+        return 0;
+    let total = 0;
+    let day = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), start.getUTCDate()));
+    const lastDay = Date.UTC(finish.getUTCFullYear(), finish.getUTCMonth(), finish.getUTCDate());
+    const startKey = dayKey(start);
+    const finishKey = dayKey(finish);
+    while (day.getTime() <= lastDay) {
+        const key = dayKey(day);
+        if (!nonworking.has(key)) {
+            for (const [w0, w1] of windows.get(weekdayOf(day)) ?? []) {
+                const lo = key === startKey ? Math.max(w0, minutesOf(start)) : w0;
+                const hi = key === finishKey ? Math.min(w1, minutesOf(finish)) : w1;
+                if (hi > lo)
+                    total += (hi - lo) * 10;
+            }
+        }
+        day = new Date(day.getTime() + DAY_MS);
+    }
+    return total;
+}
+/** The instant reached after `tenths` of working time from `start`. */
+function advanceWorking(start, tenths, pattern) {
+    const { windows, nonworking } = pattern ?? DEFAULT_PATTERN();
+    let minutes = Math.floor(tenths / 10);
+    let day = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), start.getUTCDate()));
+    const point = minutesOf(start);
+    const startKey = dayKey(start);
+    for (let i = 0; i < 36600; i++) {
+        const key = dayKey(day);
+        if (!nonworking.has(key)) {
+            for (const [w0, w1] of windows.get(weekdayOf(day)) ?? []) {
+                const lo = key === startKey ? Math.max(w0, point) : w0;
+                if (w1 > lo) {
+                    if (minutes <= w1 - lo)
+                        return atMinutes(day, lo + minutes);
+                    minutes -= w1 - lo;
+                }
+            }
+        }
+        day = new Date(day.getTime() + DAY_MS);
+    }
+    return start;
+}
+/**
+ * The first instant at or after `point` that work can start. The end of a
+ * working window is not a valid start — Project rolls 12:00 to 13:00, and the
+ * end of a half day to the next morning.
+ */
+function nextWorkingMoment(point, pattern) {
+    const { windows, nonworking } = pattern ?? DEFAULT_PATTERN();
+    let day = new Date(Date.UTC(point.getUTCFullYear(), point.getUTCMonth(), point.getUTCDate()));
+    const minute = minutesOf(point);
+    const pointKey = dayKey(point);
+    for (let i = 0; i < 3700; i++) {
+        const key = dayKey(day);
+        if (!nonworking.has(key)) {
+            for (const [w0, w1] of [...(windows.get(weekdayOf(day)) ?? [])].sort((a, b) => a[0] - b[0])) {
+                const lo = key === pointKey ? Math.max(w0, minute) : w0;
+                if (lo < w1)
+                    return atMinutes(day, lo);
+            }
+        }
+        day = new Date(day.getTime() + DAY_MS);
+    }
+    return point;
+}
+/**
+ * The last working instant at or before `point` — where Project puts a task's
+ * progress mark (native 387/1255), one working period behind its start.
+ */
+function previousWorkingMoment(point, pattern) {
+    const { windows, nonworking } = pattern ?? DEFAULT_PATTERN();
+    let day = new Date(Date.UTC(point.getUTCFullYear(), point.getUTCMonth(), point.getUTCDate()));
+    const minute = minutesOf(point);
+    const pointKey = dayKey(point);
+    for (let i = 0; i < 3700; i++) {
+        const key = dayKey(day);
+        if (!nonworking.has(key)) {
+            const sameDay = key === pointKey;
+            const ends = (windows.get(weekdayOf(day)) ?? [])
+                .filter(([, w1]) => !sameDay || w1 <= minute)
+                .map(([, w1]) => w1);
+            if (ends.length)
+                return atMinutes(day, Math.max(...ends));
+        }
+        day = new Date(day.getTime() - DAY_MS);
+    }
+    return null;
+}
+/** Working minutes a normal week has in common between two work patterns. */
+function weeklyOverlapMinutes(a, b) {
+    let total = 0;
+    for (let wd = 0; wd < 7; wd++) {
+        for (const [a0, a1] of a.windows.get(wd) ?? []) {
+            for (const [b0, b1] of b.windows.get(wd) ?? []) {
+                total += Math.max(0, Math.min(a1, b1) - Math.max(a0, b0));
+            }
+        }
+    }
+    return total;
+}
+/**
+ * Where a relation puts its successor's start, or null when it does not drive
+ * the start (FF and SF constrain the finish instead).
+ */
+function linkDrivenStart(rel, predEff, succDurTenths, pattern) {
+    const lag = Math.round((rel.lagDays ?? 0) * TENTHS_PER_DAY);
+    const type = rel.type ?? "FS";
+    if (type === "FS") {
+        // a zero-duration successor sits on the predecessor's finish; anything
+        // longer starts at the next working moment after it
+        if (lag === 0 && succDurTenths === 0)
+            return predEff.finish;
+        return nextWorkingMoment(advanceWorking(predEff.finish, lag, pattern), pattern);
+    }
+    if (type === "SS") {
+        const s = lag ? advanceWorking(predEff.start, lag, pattern) : predEff.start;
+        return succDurTenths === 0 ? s : nextWorkingMoment(s, pattern);
+    }
+    return null;
+}
+/**
+ * The schedule a project actually writes, with summaries rolled up from their
+ * children in working time, deepest first so nesting works. Shared by the
+ * writer and setBaseline() so a baseline records exactly the schedule the file
+ * will describe.
+ */
+function effectiveSchedule(project) {
+    const tasks = project.tasks;
+    const byUid = new Map(tasks.map((t) => [t.uid, t]));
+    const children = new Map();
+    for (const t of tasks) {
+        const p = t.parentUid ?? 0;
+        const list = children.get(p) ?? [];
+        list.push(t);
+        children.set(p, list);
+    }
+    const depth = (t) => {
+        let d = 0;
+        let p = t.parentUid ?? 0;
+        const seen = new Set();
+        while (byUid.has(p) && !seen.has(p)) {
+            seen.add(p);
+            d += 1;
+            p = byUid.get(p).parentUid ?? 0;
+        }
+        return d;
+    };
+    const deepestFirst = [...tasks].sort((a, b) => depth(b) - depth(a));
+    const pattern = workPattern(project.calendar ?? null);
+    const eff = new Map();
+    for (const t of deepestFirst) {
+        const kids = children.get(t.uid);
+        if (kids?.length) {
+            const start = new Date(Math.min(...kids.map((k) => eff.get(k.uid).start.getTime())));
+            const finish = new Date(Math.max(...kids.map((k) => eff.get(k.uid).finish.getTime())));
+            eff.set(t.uid, { start, finish, tenths: workingTenths(start, finish, pattern) });
+        }
+        else {
+            eff.set(t.uid, {
+                start: t.start,
+                finish: t.finish,
+                tenths: Math.round((t.durationDays ?? 1) * TENTHS_PER_DAY),
+            });
+        }
+    }
+    return { byUid, children, deepestFirst, pattern, eff };
+}
+const round4 = (x) => Math.round(x * 10_000) / 10_000;
+/**
+ * Save the current schedule into baseline `slot` (0 = Baseline, 1-10).
+ *
+ * Records what Project records: start, finish, duration and work per task,
+ * with summaries spanning their children and work rolled up from assignments.
+ * Assignments get the same snapshot without a duration, and resources get the
+ * work and cost their assignments add up to — the only baseline fields Project
+ * writes on a resource. The writer emits these as var data, and stamps the
+ * save date in Props.
+ */
+function setBaseline(project, slot = 0) {
+    if (!Number.isInteger(slot) || slot < 0 || slot > 10) {
+        throw new Error(`baseline slot must be 0-10 (got ${slot})`);
+    }
+    const { children, deepestFirst, eff } = effectiveSchedule(project);
+    const assignments = project.assignments ?? [];
+    const directWork = new Map();
+    for (const asn of assignments) {
+        const e = eff.get(asn.taskUid);
+        if (!e)
+            continue;
+        directWork.set(asn.taskUid, (directWork.get(asn.taskUid) ?? 0) + e.tenths * WORK_SCALE * (asn.units ?? 1));
+    }
+    const wsum = new Map();
+    for (const t of deepestFirst) {
+        const kids = children.get(t.uid) ?? [];
+        wsum.set(t.uid, (directWork.get(t.uid) ?? 0) + kids.reduce((s, k) => s + wsum.get(k.uid), 0));
+    }
+    for (const t of project.tasks) {
+        const e = eff.get(t.uid);
+        t.baselines = t.baselines ?? {};
+        t.baselines[slot] = {
+            start: e.start,
+            finish: e.finish,
+            durationDays: round4(e.tenths / TENTHS_PER_DAY),
+            workHours: round4(wsum.get(t.uid) / (WORK_SCALE * 600)),
+        };
+    }
+    const perResource = new Map();
+    for (const asn of assignments) {
+        const e = eff.get(asn.taskUid);
+        if (!e)
+            continue;
+        const hours = round4((e.tenths * (asn.units ?? 1)) / 600);
+        asn.baselines = asn.baselines ?? {};
+        asn.baselines[slot] = { start: e.start, finish: e.finish, workHours: hours };
+        perResource.set(asn.resourceUid, (perResource.get(asn.resourceUid) ?? 0) + hours);
+    }
+    for (const res of project.resources ?? []) {
+        res.baselines = res.baselines ?? {};
+        res.baselines[slot] = { workHours: round4(perResource.get(res.uid) ?? 0) };
+    }
+}
+/**
+ * Drop baseline `slot`. Project keeps the entries and blanks them; the writer
+ * does the same, so a cleared slot reads back as absent.
+ */
+function clearBaseline(project, slot = 0) {
+    if (!Number.isInteger(slot) || slot < 0 || slot > 10) {
+        throw new Error(`baseline slot must be 0-10 (got ${slot})`);
+    }
+    const holders = [...project.tasks, ...(project.resources ?? []), ...(project.assignments ?? [])];
+    for (const h of holders) {
+        if (h.baselines)
+            delete h.baselines[slot];
+    }
+}
+/** The slots a project has saved, on any entity, in order. */
+function baselineSlots(project) {
+    const slots = new Set();
+    for (const t of project.tasks)
+        for (const s of Object.keys(t.baselines ?? {}))
+            slots.add(Number(s));
+    return [...slots].sort((a, b) => a - b);
+}
+// ------------------------------------------------------------------ notes --
+/** Wrap plain text in the minimal RTF envelope Project writes for notes. */
+function encodeRtfNotes(text) {
+    let body = "";
+    for (const ch of text) {
+        if (ch === "\\" || ch === "{" || ch === "}")
+            body += "\\" + ch;
+        else if (ch === "\n")
+            body += "\\par ";
+        else if (ch.charCodeAt(0) > 127)
+            body += `\\u${ch.charCodeAt(0)}?`;
+        else
+            body += ch;
+    }
+    const rtf = "{\\rtf1\\ansi\\ansicpg1252\\deff0\\nouicompat\\deflang1033" +
+        "{\\fonttbl{\\f0\\fnil\\fcharset0 Segoe UI;}}\\viewkind4\\uc1 " +
+        "\\pard\\f0\\fs20 " +
+        body +
+        "}";
+    return Uint8Array.from(rtf, (c) => c.charCodeAt(0));
+}
+/** Plain text back out of that envelope. */
+function decodeRtfNotes(rtf) {
+    const text = String.fromCharCode(...rtf);
+    let body = text.split("\\fs20 ").pop() ?? "";
+    if (body.endsWith("}"))
+        body = body.slice(0, -1); // the group terminator, not an escape
+    let out = "";
+    let i = 0;
+    while (i < body.length) {
+        const ch = body[i];
+        if (ch !== "\\") {
+            out += ch;
+            i += 1;
+        }
+        else if (body.startsWith("\\par ", i)) {
+            out += "\n";
+            i += 5;
+        }
+        else if (body.startsWith("\\u", i)) {
+            let j = i + 2;
+            let digits = "";
+            while (j < body.length && (/\d/.test(body[j]) || (body[j] === "-" && !digits)))
+                digits += body[j++];
+            out += digits ? String.fromCharCode(Number(digits)) : "";
+            i = j < body.length && body[j] === "?" ? j + 1 : j;
+        }
+        else if (i + 1 < body.length) {
+            out += body[i + 1];
+            i += 2;
+        }
+        else {
+            i += 1;
+        }
+    }
+    return out.trim();
+}
+// -------------------------------------------------------------- validate --
+/**
+ * Reject structurally invalid projects before Project ever sees them:
+ * duplicate or invalid uids, broken parent references, outline levels that do
+ * not form a valid row-order outline, and dependency cycles.
+ */
+function validate(project) {
+    const seen = new Set();
+    for (const t of project.tasks) {
+        if (t.uid <= 0)
+            throw new Error(`task uid must be > 0 (got ${t.uid})`);
+        if (seen.has(t.uid))
+            throw new Error(`duplicate task uid ${t.uid}`);
+        seen.add(t.uid);
+        if (t.finish.getTime() < t.start.getTime())
+            throw new Error(`task ${t.uid}: finish before start`);
+    }
+    // row-order outline: a level may rise by at most 1, and the parent must be
+    // the nearest preceding task one level up
+    const stack = [];
+    for (const t of project.tasks) {
+        const level = t.outlineLevel ?? 1;
+        if (level < 1)
+            throw new Error(`task ${t.uid}: outlineLevel must be >= 1`);
+        while (stack.length && (stack[stack.length - 1].outlineLevel ?? 1) >= level)
+            stack.pop();
+        const top = stack[stack.length - 1];
+        const expectedParent = level > 1 && top ? top.uid : 0;
+        if (level > 1 && (!top || (top.outlineLevel ?? 1) !== level - 1)) {
+            throw new Error(`task ${t.uid}: outlineLevel ${level} does not follow a level ${level - 1} task`);
+        }
+        if ((t.parentUid ?? 0) !== expectedParent) {
+            throw new Error(`task ${t.uid}: parentUid ${t.parentUid ?? 0} does not match the outline ` +
+                `(expected ${expectedParent})`);
+        }
+        stack.push(t);
+    }
+    // relations: endpoints exist, no self-links, no cycles
+    const succs = new Map();
+    for (const rel of project.relations ?? []) {
+        for (const end of [rel.predUid, rel.succUid]) {
+            if (!seen.has(end))
+                throw new Error(`relation references unknown task uid ${end}`);
+        }
+        if (rel.predUid === rel.succUid)
+            throw new Error(`task ${rel.predUid} cannot depend on itself`);
+        const list = succs.get(rel.predUid) ?? [];
+        list.push(rel.succUid);
+        succs.set(rel.predUid, list);
+    }
+    // depth-first with an explicit stack: a plan may chain further than the
+    // JavaScript engine's own call stack allows
+    const state = new Map(); // 1 = on the current path, 2 = done
+    for (const root of succs.keys()) {
+        if (state.get(root))
+            continue;
+        state.set(root, 1);
+        const trail = [root];
+        const stackIt = [[root, succs.get(root) ?? [], 0]];
+        while (stackIt.length) {
+            const frame = stackIt[stackIt.length - 1];
+            const [uid, kids] = frame;
+            if (frame[2] >= kids.length) {
+                state.set(uid, 2);
+                stackIt.pop();
+                trail.pop();
+                continue;
+            }
+            const next = kids[frame[2]++];
+            if (state.get(next) === 1) {
+                const from = trail.indexOf(next);
+                const cycle = [...trail.slice(from), next];
+                throw new Error(`dependency cycle: ${cycle.join(" -> ")}`);
+            }
+            if (!state.get(next)) {
+                state.set(next, 1);
+                trail.push(next);
+                stackIt.push([next, succs.get(next) ?? [], 0]);
+            }
+        }
+    }
+}
+
+
+return {PRJ,TASK_META_SIZE,TASK_META2_SIZE,REL_META_SIZE,REL_META2_SIZE,RSC_META_SIZE,ASSN_META_SIZE,CAL_META_SIZE,TENTHS_PER_DAY,PROJECT_CLSID,NATIVE,TEXT_IDS,NUMBER_IDS,DATE_IDS,FLAG_IDS,CONSTRAINT_TYPES,TASK_TYPES,CAL_NAME_VAR,CAL_DATA_VAR,RSC_NATIVE,ASSN_NATIVE,REL_TYPES,TASK_BASELINE_IDS,ASSN_BASELINE_IDS,RSC_BASELINE_IDS,TASK_BASELINE_EXTRAS,RSC_BASELINE_BUDGET,ASSN_BASELINE_BUDGET,BASELINE_UNSET_DOUBLE,TASK_BASELINE_TIMEPHASED,RSC_BASELINE_TIMEPHASED,ASSN_BASELINE_TIMEPHASED,PROPS_BASELINE_SAVED,NULL_RESOURCE_UID,NULL_RESOURCE_GUID,ASSN_VAR_EMPTY,PCT_SCALE,WORK_SCALE,UNITS_CODES,SUMMARY_UNITS,ESTIMATED_FLAG,WORK_WINDOWS,ScheduleWarning,workPattern,workingTenths,advanceWorking,nextWorkingMoment,previousWorkingMoment,weeklyOverlapMinutes,linkDrivenStart,effectiveSchedule,setBaseline,clearBaseline,baselineSlots,encodeRtfNotes,decodeRtfNotes,validate};})();
+const reader=(()=>{
+/**
+ * Read an .mpp back into the project model.
+ *
+ * Field-map driven exactly like the writer: every offset comes from the file's
+ * own `Props` field maps and every flag from its meta bitmaps, so a file saved
+ * by any MPP14-era Project (2010 through the current Microsoft 365 client)
+ * reads correctly — there are no hard-coded record layouts to go stale.
+ *
+ * What comes back is the same `Project` the writer takes, so a file can be
+ * read, edited and written again. Baselines come back on tasks, resources and
+ * assignments; fields the writer does not model (costs, timephased data) do
+ * not.
+ */
+const { Storage, readCfb }=cfb;
+const B=blocks;
+const { ASSN_BASELINE_IDS, ASSN_META_SIZE, ASSN_NATIVE, CONSTRAINT_TYPES, ESTIMATED_FLAG, NATIVE, PCT_SCALE, PRJ, REL_META_SIZE, REL_TYPES, RSC_BASELINE_IDS, RSC_META_SIZE, RSC_NATIVE, TASK_BASELINE_IDS, TASK_META2_SIZE, TASK_META_SIZE, TENTHS_PER_DAY, UNITS_CODES, WORK_SCALE, decodeRtfNotes, }=model;
+/** The file is not a project we can read. */
+class MppReadError extends Error {
+    constructor(message) {
+        super(message);
+        this.name = "MppReadError";
+    }
+}
+const dv = (b) => new DataView(b.buffer, b.byteOffset, b.byteLength);
+const invert = (o) => new Map(Object.entries(o).map(([k, v]) => [v, k]));
+const REL_TYPE_NAMES = invert(REL_TYPES);
+const CONSTRAINT_NAMES = invert(CONSTRAINT_TYPES);
+const UNIT_NAMES = invert(UNITS_CODES);
+/** One entity class with its records and its field map. */
+class Klass {
+    fm;
+    bit;
+    recs = [];
+    metas = [];
+    recs2 = [];
+    metas2 = [];
+    table = new Map();
+    vdata = new Uint8Array(0);
+    constructor(reader, storage, metaSize, meta2Size, propsKey) {
+        [this.fm, this.bit] = reader.classMap(propsKey);
+        const meta = reader.maybe(`${storage}/FixedMeta`);
+        const data = reader.maybe(`${storage}/FixedData`);
+        if (!meta || !data)
+            return;
+        const parsed = B.parseFixedMetaAuto(meta, metaSize);
+        this.metas = parsed.items;
+        this.recs = B.splitFixedData(data, parsed.items);
+        const meta2 = reader.maybe(`${storage}/Fixed2Meta`);
+        const data2 = reader.maybe(`${storage}/Fixed2Data`);
+        if (meta2 && data2) {
+            const parsed2 = B.parseFixedMetaAuto(meta2, meta2Size);
+            this.metas2 = parsed2.items;
+            this.recs2 = B.splitFixedData(data2, parsed2.items);
+        }
+        const varMeta = reader.maybe(`${storage}/VarMeta`);
+        const varData = reader.maybe(`${storage}/Var2Data`);
+        if (varMeta && varData) {
+            this.table = B.parseVarMeta(varMeta).table;
+            this.vdata = varData;
+        }
+    }
+    src(i, it) {
+        return it.block === 0 ? (this.recs[i] ?? new Uint8Array(0)) : (this.recs2[i] ?? new Uint8Array(0));
+    }
+    value(i, fieldId, kind) {
+        const it = this.fm.get(fieldId);
+        if (!it)
+            return null;
+        const src = this.src(i, it);
+        const size = kind === "f64" ? 8 : kind === "u16" ? 2 : 4;
+        if (it.offset + size > src.length)
+            return null;
+        const d = dv(src);
+        if (kind === "u32")
+            return d.getUint32(it.offset, true);
+        if (kind === "i32")
+            return d.getInt32(it.offset, true);
+        if (kind === "u16")
+            return d.getUint16(it.offset, true);
+        return d.getFloat64(it.offset, true);
+    }
+    timestamp(i, fieldId) {
+        const it = this.fm.get(fieldId);
+        if (!it)
+            return null;
+        const src = this.src(i, it);
+        if (it.offset + 4 > src.length)
+            return null;
+        return B.decodeTimestamp(src, it.offset);
+    }
+    flag(i, fieldId) {
+        const idx = this.bit.get(fieldId);
+        if (idx === undefined || i >= this.metas.length)
+            return false;
+        return Boolean(B.metaBit(this.metas[i], this.metas2[i] ?? new Uint8Array(0), idx));
+    }
+    var(uid, fieldId) {
+        const off = this.table.get(uid)?.get(fieldId);
+        return off === undefined ? null : B.readVar(this.vdata, off);
+    }
+    text(uid, fieldId) {
+        const raw = this.var(uid, fieldId);
+        return raw ? B.decodeUnicode(raw) : "";
+    }
+}
+class Reader {
+    root;
+    props;
+    constructor(bytes) {
+        this.root = readCfb(bytes);
+        const raw = this.root.get(`${PRJ}/Props`);
+        if (!raw)
+            throw new MppReadError(`no ${PRJ}/Props stream — not an MPP14 project file`);
+        this.props = B.parseProps(raw).values;
+    }
+    maybe(path) {
+        return this.root.get(path);
+    }
+    classMap(propsKey) {
+        const fm = new Map();
+        const bit = new Map();
+        const raw = this.props.get(propsKey);
+        if (!raw)
+            return [fm, bit];
+        B.parseFieldMap(raw).forEach((it, i) => {
+            if (it.inFixed && !fm.has(it.fieldId))
+                fm.set(it.fieldId, it);
+            if (!bit.has(it.fieldId))
+                bit.set(it.fieldId, i);
+        });
+        return [fm, bit];
+    }
+}
+const round4 = (n) => Math.round(n * 10000) / 10000;
+/** Read an .mpp into a Project. Throws MppReadError when it is not one. */
+function readProject(bytes) {
+    const r = new Reader(bytes);
+    const tasksK = new Klass(r, `${PRJ}/TBkndTask`, TASK_META_SIZE, TASK_META2_SIZE, B.PROPS_TASK_FIELD_MAP);
+    const rscK = new Klass(r, `${PRJ}/TBkndRsc`, RSC_META_SIZE, 53, B.PROPS_RESOURCE_FIELD_MAP);
+    const assnK = new Klass(r, `${PRJ}/TBkndAssn`, ASSN_META_SIZE, 53, B.PROPS_ASSIGNMENT_FIELD_MAP);
+    const tasks = [];
+    tasksK.recs.forEach((rec, i) => {
+        if (rec.length <= 100)
+            return; // stub rows carry no fields
+        const uid = tasksK.value(i, NATIVE["UNIQUE_ID"], "u32");
+        if (uid === null || uid === 0)
+            return; // uid 0 is the project summary row
+        const start = tasksK.timestamp(i, NATIVE["START"]);
+        const finish = tasksK.timestamp(i, NATIVE["FINISH"]);
+        if (!start || !finish)
+            return;
+        const tenths = tasksK.value(i, NATIVE["DURATION"], "i32") ?? 0;
+        const unitsWord = tasksK.value(i, NATIVE["ACTUAL_DURATION_UNITS"], "u16") ?? 0;
+        const constraintCode = tasksK.value(i, NATIVE["CONSTRAINT_TYPE"], "u16");
+        const constraint = constraintCode === null ? undefined : CONSTRAINT_NAMES.get(constraintCode);
+        const notesRaw = tasksK.var(uid, NATIVE["NOTES"]);
+        const wbs = tasksK.text(uid, NATIVE["WBS"]);
+        const task = {
+            calendarUid: tasksK.value(i,401,"i32"), id: tasksK.value(i,NATIVE.ID,"u32"),
+            texts: model.TEXT_IDS.map(id=>tasksK.text(uid,id)),
+            cost: tasksK.value(i,5,"f64") / 100,
+            fixedCost: tasksK.value(i,8,"f64") / 100,
+            work: tasksK.value(i,0,"f64") / (WORK_SCALE * 600),
+            uid,
+            name: tasksK.text(uid, NATIVE["NAME"]),
+            start,
+            finish,
+            durationDays: round4(tenths / TENTHS_PER_DAY),
+            outlineLevel: tasksK.value(i, NATIVE["OUTLINE_LEVEL"], "u16") || 1,
+            parentUid: tasksK.value(i, NATIVE["PARENT_UID"], "u32") ?? 0,
+            durationUnits: UNIT_NAMES.get(unitsWord & ~ESTIMATED_FLAG) ?? "d",
+            estimated: Boolean(unitsWord & ESTIMATED_FLAG),
+            notes: notesRaw ? decodeRtfNotes(notesRaw) : "",
+            percentComplete: tasksK.value(i, NATIVE["PERCENT_COMPLETE"], "u16") ?? 0,
+            priority: tasksK.value(i, NATIVE["PRIORITY"], "u16") || 500,
+            manual: tasksK.flag(i, NATIVE["MANUALLY_SCHEDULED"]),
+        };
+        const baselines = readTaskBaselines(tasksK, uid);
+        if (Object.keys(baselines).length)
+            task.baselines = baselines;
+        if (wbs)
+            task.wbs = wbs;
+        if (constraint && constraint !== "ASAP")
+            task.constraint = constraint;
+        const cdate = tasksK.timestamp(i, NATIVE["CONSTRAINT_DATE"]);
+        if (cdate)
+            task.constraintDate = cdate;
+        tasks.push(task);
+    });
+    const resources = [];
+    rscK.recs.forEach((rec, i) => {
+        if (rec.length <= 100)
+            return;
+        const uid = rscK.value(i, RSC_NATIVE["UNIQUE_ID"], "u32");
+        if (!uid)
+            return; // uid 0 is Project's unnamed placeholder
+        const name = rscK.text(uid, RSC_NATIVE["NAME"]);
+        if (!name)
+            return;
+        const maxUnits = rscK.value(i, RSC_NATIVE["MAX_UNITS"], "f64");
+        const res = {
+            uid,
+            name,
+            initials: rscK.text(uid, RSC_NATIVE["INITIALS"]),
+            email: rscK.text(uid, RSC_NATIVE["EMAIL_ADDRESS"]),
+            maxUnits: round4((maxUnits ?? PCT_SCALE) / PCT_SCALE),
+            calendarUid:rscK.value(i,56,"i32"), standard: rscK.value(i,6,"f64") ?? 0,
+            overtime: rscK.value(i,7,"f64") ?? 0,
+            perUse: rscK.value(i,18,"f64") / 100,
+        };
+        const rbl = readRscBaselines(rscK, uid);
+        if (Object.keys(rbl).length)
+            res.baselines = rbl;
+        resources.push(res);
+    });
+    const assignments = [];
+    assnK.recs.forEach((_, i) => {
+        const taskUid = assnK.value(i, ASSN_NATIVE["TASK_UNIQUE_ID"], "u32");
+        const rscUid = assnK.value(i, ASSN_NATIVE["RESOURCE_UNIQUE_ID"], "i32");
+        if (!taskUid || rscUid === null || rscUid <= 0)
+            return;
+        const units = assnK.value(i, ASSN_NATIVE["UNITS"], "f64");
+        const asn = {
+            taskUid,
+            resourceUid: rscUid,
+            units: round4((units ?? PCT_SCALE) / PCT_SCALE),
+        };
+        const auid = assnK.value(i, ASSN_NATIVE["UNIQUE_ID"], "u32");
+        const abl = auid ? readAssnBaselines(assnK, auid) : {};
+        if (Object.keys(abl).length)
+            asn.baselines = abl;
+        assignments.push(asn);
+    });
+    const relations = readRelations(r);
+    const startRaw = r.props.get(B.PROPS_PROJECT_START_DATE);
+    const projectStart = (startRaw ? B.decodeTimestamp(startRaw, 0) : null) ??
+        (tasks.length ? new Date(Math.min(...tasks.map((t) => t.start.getTime()))) : new Date());
+    const titleRaw = r.props.get(B.PROPS_TITLE);
+    return {
+        title: (titleRaw ? B.decodeUnicode(titleRaw) : "") || "Project",
+        start: projectStart,
+        tasks,
+        relations,
+        resources,
+        assignments,
+    };
+}
+/** One little-endian double, or null when the entry is absent or unset. */
+function readDouble(raw) {
+    if (!raw || raw.length < 8)
+        return null;
+    const value = dv(raw).getFloat64(0, true);
+    return value === -1e-6 ? null : value; // Project's "no value" double
+}
+/**
+ * Saved baselines for one task, by slot.
+ *
+ * They live in var data — the fixed baseline fields stay empty in files
+ * Project writes — and a cleared baseline keeps its entries with the dates at
+ * NA and the numbers at zero, so those are skipped.
+ */
+function readTaskBaselines(k, uid) {
+    const out = {};
+    TASK_BASELINE_IDS.forEach((ids, slot) => {
+        const startRaw = k.var(uid, ids.start);
+        const finishRaw = k.var(uid, ids.finish);
+        if (!startRaw && !finishRaw)
+            return;
+        const b = {};
+        const start = startRaw ? B.decodeTimestamp(startRaw, 0) : null;
+        const finish = finishRaw ? B.decodeTimestamp(finishRaw, 0) : null;
+        if (start)
+            b.start = start;
+        if (finish)
+            b.finish = finish;
+        const dur = k.var(uid, ids.duration);
+        b.durationDays = dur && dur.length >= 4 ? round4(dv(dur).getInt32(0, true) / TENTHS_PER_DAY) : 0;
+        b.workHours = round4((readDouble(k.var(uid, ids.work)) ?? 0) / (WORK_SCALE * 600));
+        b.cost = readDouble(k.var(uid, ids.cost)) ?? 0;
+        // a cleared slot, not a saved one
+        if (!b.start && !b.finish && !b.durationDays && !b.workHours)
+            return;
+        out[slot] = b;
+    });
+    return out;
+}
+/**
+ * Saved baselines for one resource, by slot — work and cost only.
+ *
+ * Project writes no baseline start or finish on a resource, and clearing a
+ * slot leaves the two numbers at zero rather than removing them. A resource
+ * with nothing assigned therefore looks exactly like a cleared slot, so an
+ * all-zero entry is not reported; that ambiguity is in the format.
+ */
+function readRscBaselines(k, uid) {
+    const out = {};
+    RSC_BASELINE_IDS.forEach((ids, slot) => {
+        const work = readDouble(k.var(uid, ids.work));
+        const cost = readDouble(k.var(uid, ids.cost));
+        if (!work && !cost)
+            return;
+        out[slot] = { workHours: round4((work ?? 0) / (WORK_SCALE * 600)), cost: cost ?? 0 };
+    });
+    return out;
+}
+/**
+ * Saved baselines for one assignment, by slot — no duration. A cleared slot
+ * keeps its entries with the dates at NA and the work at zero, the same
+ * convention tasks use.
+ */
+function readAssnBaselines(k, uid) {
+    const out = {};
+    ASSN_BASELINE_IDS.forEach((ids, slot) => {
+        const startRaw = k.var(uid, ids.start);
+        const finishRaw = k.var(uid, ids.finish);
+        if (!startRaw && !finishRaw)
+            return;
+        const b = {};
+        const start = startRaw ? B.decodeTimestamp(startRaw, 0) : null;
+        const finish = finishRaw ? B.decodeTimestamp(finishRaw, 0) : null;
+        if (start)
+            b.start = start;
+        if (finish)
+            b.finish = finish;
+        b.workHours = round4((readDouble(k.var(uid, ids.work)) ?? 0) / (WORK_SCALE * 600));
+        b.cost = readDouble(k.var(uid, ids.cost)) ?? 0;
+        if (!b.start && !b.finish && !b.workHours)
+            return; // a cleared slot
+        out[slot] = b;
+    });
+    return out;
+}
+/**
+ * Dependencies from TBkndCons. Only the first three dwords (uid, predecessor,
+ * successor) and the type word are mapped; the trailer holding lag moved
+ * between eras, so it is read the way the writer writes it — 2010 files put
+ * the lag units first, M365 the lag.
+ */
+function readRelations(r) {
+    const [relFm] = r.classMap(B.PROPS_RELATION_FIELD_MAP);
+    const is2010 = relFm.get(9)?.offset === 0;
+    const meta = r.maybe(`${PRJ}/TBkndCons/FixedMeta`);
+    const data = r.maybe(`${PRJ}/TBkndCons/FixedData`);
+    if (!meta || !data)
+        return [];
+    const items = B.parseFixedMetaAuto(meta, REL_META_SIZE).items;
+    const out = [];
+    for (const rec of B.splitFixedData(data, items)) {
+        if (rec.length < 20)
+            continue;
+        const d = dv(rec);
+        const pred = d.getUint32(4, true);
+        const succ = d.getUint32(8, true);
+        if (!pred || !succ)
+            continue;
+        const kind = (REL_TYPE_NAMES.get(d.getUint16(12, true)) ?? "FS");
+        const lag = d.getInt32(is2010 ? 16 : 14, true);
+        out.push({
+            predUid: pred,
+            succUid: succ,
+            type: kind,
+            lagDays: round4(lag / TENTHS_PER_DAY),
+        });
+    }
+    return out;
+}
+
+
+return {MppReadError,readProject,Klass,Reader};})();
+return Object.assign(reader.readProject,{cfb,model,blocks,reader});
+}
+
+</script>
+<script>
+'use strict';
+// Se ejecuta dentro del trabajador local. El documento original se conserva en memoria.
+function archivoMPP(bytes, edits) {
+  const read = lectorMPP(),
+    { cfb, model, blocks: B } = read;
+  const root = cfb.readCfb(bytes);
+  const path = (key) => model.PRJ + '/' + key;
+  const get = (key) => root.get(path(key));
+  const view = (a) => new DataView(a.buffer, a.byteOffset, a.byteLength);
+  const props = B.parseProps(get('Props')).values;
+  const string = (k) => B.decodeUnicode(props.get(k) || new Uint8Array());
+  const taskKey = 'TBkndTask/';
+  const readData = () => {
+    const raw = read(bytes);
+    raw.fromFinish = props.get(37748740)?.[0] === 0;
+    const target = props.get(B.PROPS_PROJECT_FINISH_DATE);
+    if (raw.fromFinish && target?.length === 4) raw.finishTarget = B.decodeTimestamp(target, 0);
+    const minutes = props.get(37748765);
+    const day = minutes?.length === 4 ? view(minutes).getUint32(0, true) : 480;
+    raw.hours = day > 0 && day <= 1440 ? day / 60 : 8;
+    raw.currency = string(B.PROPS_CURRENCY_CODE);
+    raw.calendarName = string(B.PROPS_DEFAULT_CALENDAR_NAME);
+    raw.aliases = {};
+    const defs = get(taskKey + 'Props');
+    const labels = defs && B.parseProps(defs).values.get(71303169);
+    if (labels?.length >= 12) {
+      const d = view(labels),
+        end = Math.min(d.getUint32(0, true) + 4, labels.length);
+      const count = Math.min(d.getUint32(8, true), Math.floor((end - 12) / 8));
+      for (let i = 0; i < count; i++) {
+        const id = d.getUint32(12 + i * 8, true) - 0x0b400000;
+        const pos = d.getUint32(16 + i * 8, true) + 4;
+        if (pos >= 12 + count * 8 && pos < end) raw.aliases[id] = B.decodeUnicode(labels.subarray(pos, end));
+      }
+    }
+    raw.calendars = [];
+    const fixed = get('TBkndCal/FixedData');
+    if (fixed) {
+      const data = view(fixed);
+      for (let i = 64; i + 12 <= fixed.length; i += 12) {
+        const rid = data.getInt32(i + 4, true),
+          uid = data.getInt32(i + 8, true);
+        const r = raw.resources.find((r) => r.uid === rid && r.calendarUid === uid);
+        if (r) r.baseCalendar = data.getInt32(i, true);
+      }
+    }
+    const meta = get('TBkndCal/VarMeta'),
+      data = get('TBkndCal/Var2Data');
+    if (meta && data)
+      for (const [uid, fields] of B.parseVarMeta(meta).table) {
+        const field = (k) => (fields.has(k) ? B.readVar(data, fields.get(k)) : null);
+        const name = field(model.CAL_NAME_VAR),
+          block = field(model.CAL_DATA_VAR);
+        if (!name) continue;
+        const cal = {
+          uid,
+          name: B.decodeUnicode(name),
+          days: [],
+          shifts: {},
+          exceptions: [],
+          inherited: !block,
+        };
+        raw.calendars.push(cal);
+        if (!block || block.length < 420) continue;
+        const d = view(block);
+        for (let i = 0; i < 7; i++) {
+          const offset = i * 60;
+          if (d.getUint16(offset, true) ? i > 0 && i < 6 : d.getUint16(offset + 2, true) > 0)
+            cal.days.push(i);
+          const count = d.getUint16(offset + 2, true);
+          if (!d.getUint16(offset, true) && count > 0 && count <= 5) {
+            const shifts = [];
+            for (let j = 0; j < count; j++) {
+              const from = d.getUint16(offset + 8 + j * 2, true) / 10;
+              const to = from + d.getUint32(offset + 20 + j * 4, true) / 10;
+              if (from < to && to <= 1440) shifts.push([from, to]);
+            }
+            if (shifts.length === count) cal.shifts[i] = shifts;
+          }
+        }
+        if (block.length < 424) continue;
+        const iso = (day) => new Date(B.EPOCH_MS + day * 86400000).toISOString().slice(0, 10);
+        let pos = 424;
+        for (let j = 0; j < d.getUint32(420, true) && pos + 92 <= block.length; j++) {
+          const length = d.getUint32(pos + 88, true);
+          if (pos + 92 + length > block.length) break;
+          const from = iso(d.getUint16(pos, true)),
+            to = iso(d.getUint16(pos + 2, true));
+          const count = d.getUint16(pos + 4, true);
+          const turnos = [];
+          for (let k = 0; k < Math.min(5, d.getUint16(pos + 14, true)); k++) {
+            const start = d.getUint16(pos + 20 + 2 * k, true) / 10,
+              end = start + d.getUint32(pos + 32 + 4 * k, true) / 10;
+            if (start < end && end <= 1440) turnos.push([start, end]);
+          }
+          const annual = d.getUint32(pos + 72, true) === 2;
+          if (annual) {
+            const period = Math.max(1, d.getUint32(pos + 8, true));
+            for (
+              let year = +from.slice(0, 4), i = 0;
+              year <= +to.slice(0, 4) && i < count;
+              year += period, i++
+            ) {
+              const dt = year + from.slice(4);
+              if (dt <= to && new Date(dt).toISOString().slice(0, 10) === dt)
+                cal.exceptions.push({
+                  from: dt,
+                  to: dt,
+                  name: B.decodeUnicode(block.subarray(pos + 92, pos + 92 + length)),
+                  off: !turnos.length,
+                  turnos,
+                });
+            }
+          } else
+            cal.exceptions.push({
+              from: iso(d.getUint16(pos, true)),
+              to: iso(d.getUint16(pos + 2, true)),
+              name: B.decodeUnicode(block.subarray(pos + 92, pos + 92 + length)),
+              off: !turnos.length,
+              turnos,
+            });
+          pos += 92 + Math.ceil(length / 4) * 4;
+        }
+      }
+    return raw;
+  };
+  if (!edits) return readData();
+  if (!edits.length) return bytes;
+  const check = (ok, msg) => {
+    if (!ok) throw Error(msg);
+  };
+  const equal = (a, b) => a?.length === b?.length && a.every((v, i) => v === b[i]);
+  const project = read(bytes);
+  const byId = new Map(project.tasks.map((t) => [t.uid, t]));
+  // Project consulta el mapa de presencia y el contador antes de leer VarMeta.
+  const recordReader = new read.reader.Reader(bytes);
+  recordReader.root = root;
+  const records = new read.reader.Klass(
+    recordReader,
+    path('TBkndTask'),
+    model.TASK_META_SIZE,
+    model.TASK_META2_SIZE,
+    B.PROPS_TASK_FIELD_MAP,
+  );
+  const indices = new Map();
+  records.recs.forEach((rec, i) => {
+    if (rec.length > 100) indices.set(records.value(i, model.NATIVE.UNIQUE_ID, 'u32'), i);
+  });
+  const prefix = taskKey + 'Var',
+    meta = get(prefix + 'Meta'),
+    data = get(prefix + '2Data');
+  const { header, entries } = B.parseVarMeta(meta);
+  check(
+    meta.length === 24 + 12 * entries.length && entries.every((e) => e.unk === B.TASK_FIELD_HI),
+    'Tabla de campos no compatible',
+  );
+  const values = new Map();
+  for (const e of entries) {
+    const key = e.uid + ':' + e.type,
+      payload = B.readVar(data, e.offset);
+    check(
+      !values.has(key) && payload.length === view(data).getUint32(e.offset, true),
+      'Registro variable no compatible',
+    );
+    values.set(key, { uid: e.uid, type: e.type, payload });
+  }
+  for (const { uid, key, value } of edits) {
+    const task = byId.get(uid);
+    check(task && typeof value === 'string' && !value.includes('\0'), 'Campo no válido');
+    const type =
+      key === 'name' ? model.NATIVE.NAME : key === 'notes' ? model.NATIVE.NOTES : model.TEXT_IDS[key];
+    check(
+      Number.isInteger(type) && value.length <= (key === 'notes' ? 32000 : 255),
+      'Revisa la longitud del campo',
+    );
+    const id = uid + ':' + type,
+      old = values.get(id);
+    if (Boolean(old) !== Boolean(value)) {
+      const i = indices.get(uid),
+        m = records.metas[i],
+        m2 = records.metas2[i] || new Uint8Array(0);
+      const bit = records.bit.get(type);
+      check(m && bit !== undefined && B.metaBit(m, m2, bit) !== null, 'Campo no disponible en este MPP');
+      const count = m[2] + (value ? 1 : -1);
+      check(count >= 0 && count <= 255, 'Límite de campos de la tarea');
+      B.setMetaBit(m, m2, bit, Boolean(value));
+      m[2] = count;
+    }
+    if (old && key !== 'notes')
+      check(
+        equal(old.payload, B.encodeUnicode(B.decodeUnicode(old.payload))) || !old.payload.length,
+        'Campo vinculado o con formato especial',
+      );
+    if (!value) {
+      check(key !== 'name', 'El nombre es obligatorio');
+      values.delete(id);
+      continue;
+    }
+    values.set(id, {
+      uid,
+      type,
+      payload: key === 'notes' ? model.encodeRtfNotes(value) : B.encodeUnicode(value),
+    });
+  }
+  const updated = B.buildVarBlocks(header, [...values.values()]);
+  root.set(path(prefix + 'Meta'), updated.meta);
+  root.set(path(prefix + '2Data'), updated.data);
+  const declared = props.get(B.PROPS_VAR2DATA_SIZE.TBkndTask);
+  if (declared) {
+    check(declared.length === 4 && declared.buffer === get('Props').buffer, 'Tamaño de datos no compatible');
+    view(declared).setUint32(0, updated.data.length, true);
+  }
+  const result = cfb.writeCfb(root, model.PROJECT_CLSID);
+  const back = cfb.readCfb(result);
+  for (const k of root.paths())
+    check(equal(root.get(k), back.get(k)), 'Verificación de almacenamiento fallida');
+  const tasks = new Map(read(result).tasks.map((t) => [t.uid, t]));
+  for (const { uid, key, value } of edits) {
+    const t = tasks.get(uid);
+    check((typeof key === 'number' ? t.texts[key] : t[key]) === value, 'No se conservó el valor editado');
+  }
+  return result;
+}
+
+</script>
+<script>
+'use strict';
+const MppLocal = (() => {
+  const date = (d) => d.toISOString().slice(0, 10);
+  function read(bytes, edits) {
+    // El lector se ejecuta sin acceso al documento y con límite de tiempo.
+    const code =
+      lectorMPP.toString() +
+      ';' +
+      archivoMPP.toString() +
+      ';onmessage=e=>{try{postMessage(archivoMPP(new Uint8Array(e.data.bytes),e.data.edits))}catch(err){postMessage({error:err.message})}}';
+    const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+    return new Promise((resolve, reject) => {
+      const worker = new Worker(url);
+      URL.revokeObjectURL(url);
+      const stop = (data) => {
+        clearTimeout(timer);
+        worker.terminate();
+        if (data?.error && edits) reject(Error(data.error));
+        else if (data && !data.error) resolve(data);
+        else reject(Error('No se pudo leer este MPP. Usa Guardar como XML en Project.'));
+      };
+      const timer = setTimeout(() => stop(null), 15000);
+      worker.onmessage = (e) => stop(e.data);
+      worker.onerror = () => stop(null);
+      worker.postMessage({ bytes, edits }, [bytes]);
+    });
+  }
+  function preparar(raw) {
+    const tasks = raw.tasks.sort((a, b) => a.id - b.id);
+    if (!tasks.length) throw Error('Sin tareas con fechas válidas. Prueba el formato XML.');
+    const byUid = new Map(
+      tasks.map((t, i) => [
+        t.uid,
+        Object.assign(t, { row: i + 1, incoming: [], outgoing: [], resources: [] }),
+      ]),
+    );
+    const names = new Map(raw.resources.map((r) => [r.uid, r.name]));
+    raw.missing = 0;
+    for (const l of raw.relations) {
+      const a = byUid.get(l.predUid),
+        b = byUid.get(l.succUid);
+      const type = { FS: 'FC', FF: 'FF', SS: 'CC', SF: 'CF' }[l.type];
+      if (!a || !b || !type) {
+        raw.missing++;
+        continue;
+      }
+      const suffix =
+        type +
+        (l.lagDays ? (l.lagDays > 0 ? '+' : '') + +((l.lagDays * 8) / raw.hours).toFixed(6) + 'd' : '');
+      a.outgoing.push(b.row + suffix);
+      b.incoming.push(a.row + suffix);
+    }
+    for (const a of raw.assignments) {
+      const t = byUid.get(a.taskUid),
+        name = names.get(a.resourceUid);
+      if (t && name) t.resources.push({ name, units: a.units });
+      else raw.missing++;
+    }
+
+    return tasks;
+  }
+  function proyecto(raw, filename, dias, festivos) {
+    const p = Motor.nuevo();
+    p.nombre = filename;
+    p.aliasTexto = {
+      texto1: raw.aliases[51] || 'Ítem',
+      texto2: raw.aliases[54] || 'Texto2',
+      texto3: raw.aliases[57] || 'Texto3',
+    };
+    if (/^[A-Z]{3}$/.test(raw.currency)) p.moneda = raw.currency;
+    p.inicio = date(raw.start);
+    if (raw.fromFinish && raw.finishTarget) {
+      p.desdeFin = true;
+      p.finObjetivo = date(raw.finishTarget);
+    }
+    p.calendario.dias = dias;
+    p.calendario.festivos = festivos;
+    p.calendario.nombre = raw.calendarName;
+    p.calendario.horas = raw.hours;
+    const scale = 8 / raw.hours;
+    for (const d of p.calendario.festivos)
+      if (!/^\d{4}-\d\d-\d\d$/.test(d) || !Number.isFinite(Motor.dia(d)) || Motor.iso(Motor.dia(d)) !== d)
+        throw Error('Revisa las fechas de los feriados.');
+    if (raw.missing) throw Error('Hay vínculos o asignaciones sin destino. Usa XML para editar.');
+    p.recursos = raw.resources.map((r) =>
+      Object.assign(Motor.recurso(r.name, r.standard), {
+        projectUID: r.uid,
+        extra: r.overtime,
+        uso: r.perUse,
+        email: r.email,
+        max: r.maxUnits * 100,
+      }),
+    );
+    p.tareas = raw.tasks.map((t) => {
+      const task = Motor.tarea(
+        t.name,
+        +(t.durationDays * scale).toFixed(6) + (t.durationUnits.startsWith('e') ? 'ed' : 'd'),
+        t.incoming.join(';'),
+        t.outlineLevel - 1,
+      );
+      Object.assign(task, {
+        projectUID: t.uid,
+        prioridad: t.priority ?? 500,
+        projectID: t.id,
+        costoFijo: t.fixedCost,
+        texto1: t.texts[0],
+        texto2: t.texts[1],
+        texto3: t.texts[2],
+        otrosTextos: t.texts.slice(3),
+        manual: t.manual,
+        inicio: date(t.start),
+        avance: t.percentComplete,
+        notas: t.notes,
+        recursos: t.resources.map((a) => a.name).join(';'),
+        unidades: (t.resources[0]?.units ?? 1) * 100,
+      });
+      if (t.constraintDate) {
+        task.restriccion = Math.max(
+          0,
+          ['ASAP', 'ALAP', 'MSO', 'MFO', 'SNET', 'SNLT', 'FNET', 'FNLT'].indexOf(t.constraint),
+        );
+        task.fecha = date(t.constraintDate);
+        task.fechaExacta = t.constraintDate.toISOString().slice(0, 19);
+      }
+      for (const [slot, b] of Object.entries(t.baselines || {})) {
+        if (+slot >= 10 || !b.start || !b.finish) continue;
+        (p.bases[slot] ??= []).push({
+          uid: task.uid,
+          s: Motor.dia(date(b.start)),
+          f: Motor.dia(date(b.finish)),
+          d: b.durationDays * scale,
+          trabajo: b.workHours,
+          costo: b.cost / 100,
+        });
+      }
+      return task;
+    });
+    Motor.calcular(p);
+
+    return p;
+  }
+  async function abrir(file) {
+    if (file.size > 64 * 1024 * 1024)
+      throw Error('El lector local admite hasta 64 MB. Usa el modo conectado para archivos mayores.');
+    const raw = await read(await file.arrayBuffer());
+    const tasks = preparar(raw);
+    const cal =
+      raw.calendars.find((c) => c.name === raw.calendarName && c.days.length) ||
+      raw.calendars.find((c) => c.days.length);
+    const days = new Set();
+    for (const ex of cal?.exceptions || []) {
+      if (!ex.off) continue;
+      for (let d = Motor.dia(ex.from); d <= Motor.dia(ex.to); d++) days.add(Motor.iso(d));
+    }
+    const p = proyecto(raw, file.name, cal?.days || [1, 2, 3, 4, 5], [...days]);
+    if (cal?.shifts) {
+      p.calendario.turnos = cal.shifts;
+      const clock = (n) =>
+        String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(Math.floor(n % 60)).padStart(2, '0');
+      const first = Object.values(cal.shifts)[0];
+      if (first) p.calendario.intervalos = first.map(([a, b]) => clock(a) + '-' + clock(b));
+    }
+    const populate = (c, k) =>
+      Motor.aplicar(
+        c,
+        k.exceptions.map((x) => ({ nombre: x.name, desde: x.from, hasta: x.to, turnos: x.turnos })),
+      );
+    if (cal) populate(p.calendario, cal);
+    const others = raw.calendars.filter((k) => k !== cal && k.days.length);
+    p.otrosCalendarios = others.map((k) =>
+      populate(
+        { ...Motor.nuevo().calendario, nombre: k.name, dias: k.days, turnos: k.shifts, horas: raw.hours },
+        k,
+      ),
+    );
+    const byId = (id) => others.find((k) => k.uid === id)?.name || '';
+    p.recursos.forEach((r, i) => (r.calendario = byId(raw.resources[i].baseCalendar)));
+    const rows = {};
+    let end = -Infinity;
+    for (const [i, t] of tasks.entries()) {
+      const local = p.tareas[i];
+      const s = Motor.dia(date(t.start)),
+        f = Motor.dia(date(t.finish));
+      end = Math.max(end, f);
+      local.calendario = byId(t.calendarUid);
+      rows[t.uid] = {
+        sm: Math.round(t.start.getTime() / 60000),
+        fm: Math.round(t.finish.getTime() / 60000),
+        s,
+        f,
+        d: +((t.durationDays * 8) / raw.hours).toFixed(3),
+        avance: t.percentComplete,
+        costo: t.cost,
+        trabajo: t.work,
+        critica: local.critica,
+        holgura: local.holgura,
+      };
+    }
+    p.nativo = { firma: Motor.firma(p), tareas: rows, recursos: {}, fin: Motor.iso(end) };
+    return Motor.calcular(p);
+  }
+  async function guardar(file, ops) {
+    const keys = new Map([
+      ['Text1', 0],
+      ['Text2', 1],
+      ['Text3', 2],
+      ['Name', 'name'],
+      ['Notes', 'notes'],
+    ]);
+    const edits = ops.map(({ uid, field, value }) => {
+      if (!keys.has(field)) throw Error('El campo no corresponde a una edición de texto.');
+      return { uid, key: keys.get(field), value };
+    });
+    return edits.length ? await read(await file.arrayBuffer(), edits) : file;
+  }
+  return { read, preparar, proyecto, abrir, guardar };
+})();
+
+</script>
+<script>
+'use strict';
+(() => {
+  const $ = s => document.querySelector(s);
+  const sheet = $('#sheet'), file = $('#file'), search = $('#search'), status = $('#status'), zoom = $('#zoom');
+  const date = d => Motor.iso(d).split('-').reverse().join('/');
+  const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const node = (parent, tag, text, cls) => {
+    const el = document.createElement(tag);
+    if (text != null) el.textContent = text;
+    if (cls) el.className = cls;
+    parent.append(el);
+    return el;
+  };
+  let p, first, last, money, view=0, busy=false;
+  function load(data, demo=false) {
+    const tasks=data.tareas;
+    if (!Array.isArray(tasks) || !Array.isArray(data.recursos)) throw Error('Estructura no reconocida.');
+    const currency=new Intl.NumberFormat('es-ES',{style:'currency',currency:data.moneda||'EUR'});
+    const start=tasks.reduce((d,t)=>Math.min(d,t.s),Infinity);
+    const end=tasks.reduce((d,t)=>Math.max(d,t.f),-Infinity);
+    const period=tasks.length?date(start)+' — '+date(end)+'    ·    '+(end-start+1)+' días calendario':'Sin tareas';
+    p=data; first=start; last=end; money=currency;
+    $('#title').textContent=p.nombre;
+    document.title=p.nombre+' · Visor AcroProject';
+    $('#dates').textContent=(demo?'Ejemplo    ·    ':'')+period+'    ·    '+tasks.length+' tareas    ·    '+p.recursos.length+' recursos';
+    search.value='';status.selectedIndex=zoom.selectedIndex=view=0;
+    draw();
+  }
+  function details(t) {
+    $('dialog h2').textContent=t.nombre;
+    $('dialog p').textContent=[
+      'Comienzo  '+date(t.s),'Fin  '+date(t.f),'Duración  '+(t.resumen?t.d+' días':t.duracion),
+      'Días calendario  '+t.plazo,'Avance  '+t.avance+' %','Predecesoras  '+(t.pred||'—'),
+      'Sucesoras  '+(t.sucesoras.map(l=>l.id).join(', ')||'—'),'Recursos  '+(t.recursos||'—'),
+      'Costo  '+money.format(t.costo),t.conflicto,t.notas
+    ].filter(Boolean).join('\n');
+    $('dialog').showModal();
+  }
+  function draw() {
+    const gantt=view===0,resources=view===2,query=norm(search.value.trim());
+    document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.view===view)));
+    $('.legend').hidden=zoom.hidden=!gantt; status.hidden=resources;
+    const all=resources?p.recursos:p.tareas;
+    const rows=all.filter(t=>{
+      if(query&&!norm([t.nombre,t.recursos,t.texto1,t.texto2,t.texto3,t.grupo].join(' ')).includes(query))return false;
+      return resources||[true,t.avance>0&&t.avance<100,t.avance===0,t.avance===100,t.critica][status.selectedIndex];
+    });
+    const head=$('thead'),body=$('tbody'),table=$('table');
+    head.replaceChildren();body.replaceChildren();sheet.scrollTop=sheet.scrollLeft=0;
+    const tr=node(head,'tr');
+    const fields=resources?['Nombre del recurso','Grupo','Capacidad','Trabajo','Tarifa','Costo']:
+      gantt?['Nombre de tarea','Comienzo','Fin','Avance']:
+      ['Nombre de tarea',p.aliasTexto?.texto1||'Ítem','Duración','Días cal.','Comienzo','Fin','Predecesoras','Sucesoras','Costo'];
+    const days=p.tareas.length?last-first+1:1;
+    const wide=Math.min(days*(+zoom.value),80000);
+    table.style.minWidth=(gantt?Math.max(950,wide+Math.min(450,Math.max(205,innerWidth*.27))+294):resources?900:1220)+'px';
+    fields.forEach((f,i)=>{
+      const th=node(tr,'th',f);
+      if(i===0)th.style.width='var(--label)';
+      else if(gantt)th.style.width=i===3?'78px':'108px';
+    });
+    if(gantt && p.tareas.length){
+      const th=node(tr,'th',null,'track');
+      const stride=+zoom.value===50?1:+zoom.value===18?7:Math.max(1,Math.ceil(days/6));
+      const step=Math.max(stride,Math.ceil(days/1200));
+      table.style.setProperty('--step',step*100/days+'%');
+      for(let i=0;i<days;i+=step){
+        const label=date(first+i).slice(0,5);
+        node(th,'span',label,'tick').style.left=i*100/days+'%';
+      }
+    }
+    const fragment=document.createDocumentFragment();
+    for(const t of rows){
+      const row=node(fragment,'tr',null,t.resumen?'summary':'');
+      const name=node(row,'td');name.title=t.nombre;
+      if(resources)name.textContent=t.nombre;
+      else{
+        const btn=node(name,'button',null,'name');
+        node(btn,'span',t.id,'num');
+        node(btn,'span',t.nombre).style.paddingLeft=Math.min(8,t.nivel)*13+'px';
+        btn.onclick=()=>details(t);
+      }
+      const values=resources?[t.grupo,t.max+' %',+t.trabajo.toFixed(2)+' h',money.format(t.tarifa),money.format(t.costo)]:
+        gantt?[date(t.s),date(t.f),t.avance+' %']:
+        [t.texto1,t.resumen?t.d+' d':t.duracion,t.plazo,date(t.s),date(t.f),t.pred,t.sucesoras.map(l=>l.id).join(', '),money.format(t.costo)];
+      for(const v of values)node(row,'td',v).title=v??'';
+      if(gantt){
+        const track=node(row,'td',null,'track');
+        const bar=node(track,'div',null,t.hito?'bar mile':'bar');
+        const left=(t.s-first+(t.fracInicio??0))*100/days;
+        bar.style.left=t.hito?'clamp(3px,calc('+left+'% - 5px),calc(100% - 14px))':left+'%';
+        bar.style.width='max(2px,'+((t.f-t.s+(t.fracFin??1)-(t.fracInicio??0))*100/days)+'%)';
+        bar.title=t.nombre+' · '+date(t.s)+' — '+date(t.f);
+        if(!t.hito&&!t.resumen){
+          node(bar,'b').style.width=100*Motor.fraccionBarra(t,p.calendario)+'%';
+          for(const [a,b] of t.huecos||[]){
+            const gap=node(bar,'i');gap.style.left=100*a+'%';gap.style.width=100*(b-a)+'%';
+          }
+        }
+      }
+    }
+    body.append(fragment);
+    $('#empty').hidden=!!rows.length;
+    $('#count').textContent=rows.length+' de '+all.length+(resources?' recursos':' tareas')+' · Solo lectura';
+  }
+  async function open(f){
+    if(!f||busy)return;
+    busy=true;$('#openBtn').disabled=true;$('#openBtn').textContent='Abriendo…';$('#error').hidden=true;
+    try{
+      if(f.size>67108864)throw Error('El límite es de 64 MB.');
+      if(!/\.(mpp|json|xml)$/i.test(f.name))throw Error('Selecciona un MPP, XML o JSON.');
+      const data=/\.mpp$/i.test(f.name)?await MppLocal.abrir(f):
+        /\.xml$/i.test(f.name)?Archivos.leer(await f.text(),true):Motor.calcular(JSON.parse(await f.text()));
+      if(/\.mpp$/i.test(f.name))data.nombre=f.name.slice(0,-4);
+      load(data);
+    }catch(e){$('#error').textContent='No se pudo abrir el archivo. '+e.message;$('#error').hidden=false;}
+    finally{file.value='';busy=false;$('#openBtn').disabled=false;$('#openBtn').textContent='Abrir proyecto';}
+  }
+  $('#openBtn').onclick=()=>file.click();
+  file.onchange=()=>open(file.files[0]);
+  document.ondragover=e=>e.preventDefault();
+  document.ondrop=e=>{e.preventDefault();open(e.dataTransfer.files[0]);};
+  document.onkeydown=e=>{if(e.ctrlKey&&e.key.toLowerCase()==='o'){e.preventDefault();file.click();}};
+  $('#print').onclick=()=>window.print();
+  $('#close').onclick=()=>$('dialog').close();
+  document.querySelectorAll('[data-view]').forEach(btn=>btn.onclick=()=>{view=+btn.dataset.view;draw();});
+  search.oninput=status.onchange=zoom.onchange=draw;
+  load(Motor.calcular(Motor.nuevo(true)),true);
+})();
+
+</script>
+</body>
+</html>
