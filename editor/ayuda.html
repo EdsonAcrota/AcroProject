@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" /><link rel=icon href=icon-192.png><title>Ayuda de Proyecto Web</title>
+  <style>
+    body {
+      font:
+        16px/1.6 'Segoe UI',
+        sans-serif;
+      color: #203349;
+      max-width: 760px;
+      margin: 5vh auto;
+      padding: 0 24px;
+    }
+    h1,
+    h2 {
+      color: #16659d;
+      font-weight: 500;
+    }
+    kbd {
+      background: #e9f1fb;
+      padding: 2px 5px;
+      border: 1px solid #bdd1e2;
+      border-radius: 3px;
+    }
+  </style>
+  <h1>Ayuda de Proyecto Web</h1>
+  <p>
+    En <b>Tarea → Fuente</b> puedes elegir Arial Narrow. Arrastra el borde derecho de un
+    encabezado para ajustar el ancho de la columna o haz doble clic en ese borde para adaptarlo
+    al contenido. Para recuperar el ancho inicial, haz clic derecho en el encabezado y elige
+    <b>Restablecer ancho</b>. El navegador recuerda los anchos, la fuente y el tamaño.
+    Comienzo y Fin muestran solo la fecha. El cronograma conserva las horas.
+  </p>
+  <p>
+    En <b>Archivo → Imprimir</b>, revisa la fuente, el tamaño y la escala efectiva antes de imprimir.
+    Si la hoja excede la página, el programa reduce la tabla y el Gantt juntos.
+    Para mantener el tamaño original, usa un papel mayor, cambia la orientación o imprime menos columnas.
+    En el cuadro de impresión del navegador, usa el mismo papel y escala del 100 %.
+  </p>
+  <p>
+    Selecciona una tarea de detalle y pulsa <b>Tarea → Dividir tarea</b> para registrar interrupciones.
+    En la tabla Entrada, selecciona la celda de modo de tarea y abre la flecha para elegir
+    programación manual o automática.
+  </p>
+  <p>
+    Para empezar con una hoja vacía, abre <b>Archivo → Nuevo → Proyecto en blanco</b>. Establece el comienzo
+    en <b>Proyecto → Información del proyecto</b>.
+  </p>
+  <h2>Edición del cronograma</h2>
+  <p>
+    Selecciona una celda y escribe, o pulsa <kbd>F2</kbd>. Confirma con <kbd>Enter</kbd> y cancela con
+    <kbd>Esc</kbd>. Para ver la ficha de la tarea pulsa <kbd>Mayús</kbd> + <kbd>F2</kbd> o haz doble clic en
+    una barra.
+  </p>
+  <p>
+    Una tarea de duración 0d es un hito. En Predecesoras, 2FC indica que la tarea empieza al terminar la fila
+    2. Usa 3CC+1d para empezar un día después del comienzo de la fila 3. También puedes arrastrar los
+    conectores de una barra a otra.
+  </p>
+  <h2>Presupuestos de obra</h2>
+  <p>
+    Elige <b>Vista → Tablas → Obra</b>. Ítem corresponde a Texto1. Renombra Texto1, Texto2 y Texto3 en
+    <b>Vista → Tablas → Campos de texto</b>. En Sucesoras escribe los números de fila de las tareas que
+    dependen de la actual.
+  </p>
+  <p>
+    Días calendario incluye inicio, fin y días sin trabajo entre ambos. Para definir sábados laborables o
+    feriados usa <b>Proyecto → Cambiar tiempo de trabajo</b>.
+  </p>
+  <h2>Seguimiento</h2>
+  <p>
+    Guarda una línea base antes de introducir cambios. Usa <b>Proyecto → Estadísticas</b> para comparar el
+    plan con la primera línea base. En el Gantt, el indicador rojo identifica tareas con recursos
+    sobreasignados.
+  </p>
+  <h2>Vista e impresión</h2>
+  <p>
+    En <b>Vista</b> puedes cambiar de tabla, resaltar tareas, filtrar o abrir Detalles para seguir la
+    selección. Para ampliar varias tareas, selecciona sus filas y pulsa Tareas seleccionadas.
+  </p>
+  <p>
+    <kbd>Ctrl</kbd> + <kbd>P</kbd> abre la vista previa. Elige las fechas, la selección o las páginas. En
+    Configurar página puedes escribir &amp;F para el proyecto, &amp;P para la página y &amp;N para el total.
+    Pulsa Imprimir para elegir la impresora o guardar como PDF.
+  </p>
+  <h2>Guardar y compartir</h2>
+  <p>
+    <kbd>Ctrl</kbd> + <kbd>S</kbd> descarga una copia MPP desde el navegador. Para exportar otros formatos usa
+    <b>Archivo → Guardar como</b>. Antes de entregar un XML, revisa los porcentajes parciales de las tareas
+    con recursos en Project.
+  </p>
+  <h2>Modo opcional de Windows</h2>
+  <p>
+    Con Project instalado en Windows, inicia <b>Abrir con Project.cmd</b> y mantén abierta la consola. Pulsa
+    Ctrl+O y elige el MPP. En Vista → Tablas → Obra cambia duración, vínculos y costo fijo. Las tarifas se
+    editan en Hoja de recursos. En Proyecto → Cambiar tiempo de trabajo elige el calendario base, los días
+    hábiles y los turnos. En <b>Excepciones</b>, marca el primer día y pulsa Mayús + clic en el último.
+    Escribe un nombre, elige si el período es no laborable o tiene un horario especial y pulsa Agregar y Aceptar.
+    Puedes repetir un feriado cada año. Guarda una copia JSON para conservar la regla anual.
+    En Duración puedes usar 90min, 4h o 1,5d. Para detener y reanudar el trabajo usa <b>Información de la tarea → Interrupciones</b>. 
+    En <b>Recurso → Opciones de redistribución</b> puedes ordenar por prioridad, limitar los cambios a la holgura y permitir divisiones.
+    Para fijar un plazo de entrega elige <b>Proyecto → Información del proyecto → Fecha de fin del proyecto</b>.
+    Guarda una copia JSON para conservar las pausas originales. En XML y MPP se representan con excepciones de calendario.
+  </p>
+  <p>
+    Pulsa <b>Recalcular con Project</b> en la barra inferior para revisar fechas y costos. Archivo → Guardar
+    como → Microsoft Project (.mpp) descarga una copia. Con un MPP conectado, Ctrl+S también descarga una
+    copia. Guarda antes de cerrar la ventana. Para obtener el XML usa Archivo → Exportar.
+  </p>
+  <h2>Abrir MPP desde index.html</h2>
+  <p>
+    Usa Archivo → Abrir → Examinar este equipo, Ctrl+O o arrastra el MPP a Proyecto Web. La tabla y el Gantt
+    se abren en la misma pantalla. Selecciona una celda y pulsa F2 o haz doble clic. Se admiten archivos MPP14
+    de hasta 64 MB.
+  </p>
+  <p>
+    Pulsa Ctrl+S para descargar el MPP directamente. También puedes usar Archivo → Guardar como → Microsoft
+    Project (.mpp). Funciona con proyectos nuevos y editados. Si cambias la programación, la copia se genera
+    desde la tabla actual. Revisa los costos y fechas. Los calendarios secundarios, campos calculados y vistas
+    del original pueden perderse. Conserva el original y una copia JSON.
+  </p>
+  <h2>Imprimir en A1 y A2</h2>
+  <p>
+    Usa Ctrl+P y selecciona A1 (594 × 841 mm) o A2 (420 × 594 mm) y la orientación. El mismo selector aparece
+    en Configurar página. En el diálogo de impresión confirma el tamaño elegido y verifica la escala.
+  </p>
+<h2>Instalar AcroProject</h2>
+<p>Abre el editor en Edge o Chrome y pulsa Instalar o usa el menú del navegador. Espera a que aparezca «Disponible sin conexión» antes de desconectarte. El navegador guarda los datos en este dispositivo. Exporta una copia JSON antes de borrar los datos del sitio o cambiar de equipo.</p></html>

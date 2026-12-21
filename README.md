@@ -2,7 +2,13 @@
 
 Planificación y seguimiento de obras en español.
 
-**[Abrir el visor web](https://edsonacrota.github.io/AcroProject/)** · **[Descargar AcroProject para Windows x64](https://github.com/EdsonAcrota/AcroProject/releases/latest/download/AcroProject.exe)**
+**[Abrir el editor web](https://edsonacrota.github.io/AcroProject/editor/)** · **[Abrir el visor web](https://edsonacrota.github.io/AcroProject/)** · **[Descargar AcroProject para Windows x64](https://github.com/EdsonAcrota/AcroProject/releases/latest/download/AcroProject.exe)**
+
+## Editar en el navegador e instalar la aplicación
+
+Entra en el editor con Chrome o Edge y pulsa **Instalar** cuando aparezca la opción. Espera a ver **Disponible sin conexión** antes de desconectarte. El visor de solo lectura requiere su propia conexión o copia local.
+
+Abre un archivo con **Ctrl+O** y edita una celda con doble clic. **Ctrl+S** descarga una copia MPP. Usa **Ctrl+P** para imprimir o guardar como PDF desde el navegador. El editor procesa los proyectos en tu equipo. La sesión del navegador es independiente de la aplicación de Windows. Exporta una copia JSON para trasladar el trabajo o conservarlo antes de borrar los datos del sitio.
 
 ## Consultar un cronograma
 
